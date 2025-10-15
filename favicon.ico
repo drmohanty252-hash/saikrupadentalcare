@@ -1,0 +1,20 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="faviconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0e8c81;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7bc49c;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Tooth shape for favicon -->
+  <g transform="translate(16, 4)">
+    <!-- Main tooth body -->
+    <path d="M -8 4 Q -8 2 -5 2 L 5 2 Q 8 2 8 4 L 8 12 Q 8 18 5 20 L 2 22 Q 0 24 -2 22 L -5 20 Q -8 18 -8 12 Z" 
+          fill="url(#faviconGradient)"/>
+    
+    <!-- Tooth highlight -->
+    <path d="M -5 4 Q -5 3 -3 3 L 3 3 Q 5 3 5 4 L 5 10 Q 5 13 3 14 L 1 16 Q 0 17 -1 16 L -3 14 Q -5 13 -5 10 Z" 
+          fill="white" 
+          opacity="0.4"/>
+  </g>
+</svg>

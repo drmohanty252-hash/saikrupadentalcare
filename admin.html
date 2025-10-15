@@ -1,0 +1,3524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Admin Panel - Sai Krupa Dental Care</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Enhanced Tracking and Analytics -->
+    <script src="browser-compatibility.js"></script>
+    <script src="tracking-analytics.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #0e8c81 0%, #7bc49c 100%);
+            color: white;
+            padding: 30px 0;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .auth-info {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 0 20px 20px;
+            border-radius: 8px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+        }
+
+        .logo h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 5px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            border-left-color: #4CAF50;
+        }
+
+        .nav-link i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 30px;
+            width: calc(100% - 280px);
+        }
+
+        .top-bar {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #0e8c81;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #0e8c81 0%, #7bc49c 100%);
+            color: white;
+            padding: 20px 30px;
+            margin: -30px -30px 25px -30px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .section-content {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #0e8c81;
+            box-shadow: 0 0 0 3px rgba(143, 210, 173, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0e8c81 0%, #7bc49c 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(143, 210, 173, 0.4);
+        }
+
+        .btn-success {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-col {
+            flex: 1;
+        }
+
+        .dynamic-list {
+            border: 2px solid #0e8c81;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .list-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .list-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #0e8c81;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(143, 210, 173, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(143, 210, 173, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(143, 210, 173, 0); }
+        }
+
+        .status-connected {
+            background: #0e8c81;
+        }
+
+        .status-disconnected {
+            background: #ff6b6b;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Enhanced Features Editor Styles */
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .features-preview {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+
+        .preview-content {
+            margin-top: 15px;
+        }
+
+        .feature-item-editor {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: move;
+        }
+
+        .feature-item-editor:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-color: #0e8c81;
+        }
+
+        .feature-item-editor.drag-over {
+            border-color: #0e8c81;
+            background: #e8f5f4;
+            transform: translateY(-2px);
+        }
+
+        .feature-item-editor.editing {
+            border-color: #0e8c81;
+            box-shadow: 0 0 0 2px rgba(14, 140, 129, 0.1);
+        }
+
+        .feature-editor-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .icon-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .icon-option {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .icon-option:hover {
+            border-color: #0e8c81;
+            background: rgba(14, 140, 129, 0.1);
+        }
+
+        .icon-option.selected {
+            border-color: #0e8c81;
+            background: #0e8c81;
+            color: white;
+        }
+
+        .rich-editor {
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            min-height: 100px;
+            padding: 10px;
+            background: white;
+        }
+
+        .editor-toolbar {
+            display: flex;
+            gap: 5px;
+            padding: 8px;
+            border-bottom: 1px solid #dee2e6;
+            background: #f8f9fa;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .editor-btn {
+            padding: 6px 10px;
+            border: 1px solid #dee2e6;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .editor-btn:hover {
+            background: #e9ecef;
+        }
+
+        .editor-btn.active {
+            background: #0e8c81;
+            color: white;
+            border-color: #0e8c81;
+        }
+
+        .drag-handle {
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 30px;
+            background: #0e8c81;
+            border-radius: 0 4px 4px 0;
+            cursor: grab;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+
+        .sortable-ghost {
+            opacity: 0.5;
+        }
+
+        .feature-preview-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .feature-preview-icon {
+            font-size: 24px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(14, 140, 129, 0.1);
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .feature-preview-content h4 {
+            margin: 0 0 8px 0;
+            color: #0e8c81;
+            font-size: 18px;
+        }
+
+        .feature-preview-content p {
+            margin: 0;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Appointment Statistics Styling */
+        .appointments-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0e8c81, #7bc49c);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #0e8c81, #7bc49c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-card p {
+            color: #6c757d;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-card:nth-child(1) h3 {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-card:nth-child(2) h3 {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-card:nth-child(3) h3 {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-card:nth-child(4) h3 {
+            background: linear-gradient(135deg, #17a2b8, #117a8b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Password Reset Form Styles */
+        .password-reset-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .password-input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-input-group input {
+            padding-right: 45px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: #0e8c81;
+        }
+
+        .password-requirements {
+            margin-top: 5px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: flex-start;
+        }
+
+        .section-description {
+            margin-bottom: 20px;
+        }
+
+        .section-description p {
+            color: #6c757d;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Gallery Grid Styles */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .gallery-photo {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-photo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .gallery-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gallery-photo-info {
+            flex: 1;
+        }
+
+        .gallery-photo-info h5 {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .gallery-photo-info small {
+            opacity: 0.8;
+            font-size: 12px;
+        }
+
+        .gallery-photo-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .gallery-photo-actions .btn {
+            padding: 5px 8px;
+            font-size: 12px;
+            border-radius: 4px;
+        }
+
+        /* Analytics and Backup styles */
+        .analytics-item, .backup-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 3px solid #0e8c81;
+        }
+
+        .backup-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .backup-info h5 {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .backup-info small {
+            color: #6c757d;
+            font-size: 12px;
+        }
+
+        .backup-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .backup-actions .btn {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+            <div class="logo">
+                <h2>Admin Panel</h2>
+                <p>Content Management</p>
+            </div>
+            <div class="auth-info" id="authInfo">
+                <div>Logged in as: <strong id="username">Admin</strong></div>
+                <div>Session: <span id="sessionTime">Active</span></div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#appointments-content" class="nav-link active" data-section="appointments">
+                            <i class="fas fa-calendar-check"></i>
+                            Appointments
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#faq-content" class="nav-link" data-section="faq">
+                            <i class="fas fa-question-circle"></i>
+                            FAQ Management
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#features-content" class="nav-link" data-section="features">
+                            <i class="fas fa-edit"></i>
+                            Content Editing Features
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact-content" class="nav-link" data-section="contact">
+                            <i class="fas fa-address-book"></i>
+                            Contact Info
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#gallery-content" class="nav-link" data-section="gallery">
+                            <i class="fas fa-camera"></i>
+                            Photo Gallery
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#analytics-content" class="nav-link" data-section="analytics">
+                            <i class="fas fa-chart-bar"></i>
+                            Analytics
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#backup-content" class="nav-link" data-section="backup">
+                            <i class="fas fa-database"></i>
+                            Backup System
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#password-reset-content" class="nav-link" data-section="password-reset">
+                            <i class="fas fa-key"></i>
+                            Password Reset
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <h1 class="page-title">Content Management System</h1>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <button class="btn btn-primary" id="previewSiteBtn">
+                        <i class="fas fa-eye"></i> Preview Site
+                    </button>
+                </div>
+            </div>
+
+            <!-- Alert Messages -->
+            <div id="alertContainer"></div>
+
+            <!-- Dashboard Section -->
+            <!-- Appointments Section -->
+            <div id="appointments-section" class="content-section hidden">
+                <div class="section-header">
+                    <h2 class="section-title">Appointment Management</h2>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-secondary" id="refreshAppointmentsBtn">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="appointments-stats">
+                        <div class="stat-card">
+                            <h3 id="totalAppointments">0</h3>
+                            <p>Total Appointments</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="pendingCount">0</h3>
+                            <p>Pending</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="confirmedCount">0</h3>
+                            <p>Confirmed</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="completedCount">0</h3>
+                            <p>Completed</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="lifetimeCount">0</h3>
+                            <p>Lifetime Appointments</p>
+                        </div>
+                    </div>
+                    
+                    <div class="appointments-table">
+                        <div id="appointmentsList" class="dynamic-list">
+                            <p style="text-align: center; color: #666; margin: 20px 0;">Loading appointments...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div id="faq-section" class="content-section hidden">
+                <div class="section-header">
+                    <h2 class="section-title">FAQ Management</h2>
+                    <button class="btn btn-success" id="saveFaqBtn">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+                <div class="section-content">
+                    <div class="form-group">
+                        <label for="faq-heading">Section Heading</label>
+                        <input type="text" id="faq-heading" class="form-control" placeholder="Frequently Asked Questions">
+                        <small class="form-text text-muted">
+                            <i class="fas fa-info-circle"></i> Use &lt;br&gt; to add line breaks in your heading
+                        </small>
+                    </div>
+                    <div class="form-group">
+                        <label for="faq-description">Section Description</label>
+                        <textarea id="faq-description" class="form-control" placeholder="Find answers to common questions about our dental services..."></textarea>
+                        <small class="form-text text-muted">
+                            <i class="fas fa-info-circle"></i> Use &lt;br&gt; to add line breaks in your description
+                        </small>
+                    </div>
+                    
+                    <h4>FAQ Items</h4>
+                    <div id="faqList" class="dynamic-list">
+                        <!-- FAQ items will be loaded here -->
+                    </div>
+                    
+                    <h4>Add New FAQ</h4>
+                    <div class="form-group">
+                        <input type="text" id="newFaqQuestion" class="form-control" placeholder="Question">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="newFaqAnswer" class="form-control" placeholder="Answer"></textarea>
+                    </div>
+                    <button class="btn btn-primary" id="addFaqBtn">
+                        <i class="fas fa-plus"></i> Add FAQ
+                    </button>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div id="features-section" class="content-section hidden">
+                <div class="section-header">
+                    <h2 class="section-title">Content Editing Features</h2>
+                    <button class="btn btn-success" id="saveFeaturesBtn">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+                <div class="section-content">
+                    <div class="form-group">
+                        <label for="features-heading">Section Heading</label>
+                        <input type="text" id="features-heading" class="form-control" placeholder="What makes us different">
+                    </div>
+                    <div class="form-group">
+                        <label for="features-subtitle">Section Subtitle (Optional)</label>
+                        <input type="text" id="features-subtitle" class="form-control" placeholder="Our unique approach to dental care">
+                    </div>
+                    
+                    <div class="features-list">
+                        <div class="list-header">
+                            <h4>Feature Items</h4>
+                            <div class="header-actions">
+                                <button type="button" class="btn btn-secondary btn-sm" id="togglePreviewBtn">
+                                    <i class="fas fa-eye"></i> Preview
+                                </button>
+                                <button type="button" class="btn btn-primary btn-sm" id="showAddFeatureModalBtn">
+                                    <i class="fas fa-plus"></i> Add Feature
+                                </button>
+                            </div>
+                        </div>
+                        <div id="featuresList" class="list-container">
+                            <!-- Feature items will be dynamically added here -->
+                        </div>
+                        <div id="featuresPreview" class="features-preview hidden">
+                            <h5>Preview</h5>
+                            <div id="previewContent" class="preview-content">
+                                <!-- Preview will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div id="contact-section" class="content-section hidden">
+                <div class="section-header">
+                    <h2 class="section-title">Contact Information</h2>
+                    <button class="btn btn-success" id="saveContactBtn">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+                <div class="section-content">
+                    <div class="form-group">
+                        <label for="contact-heading">Section Heading</label>
+                        <input type="text" id="contact-heading" class="form-control" placeholder="Contact Us">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="contact-phone">Phone Number</label>
+                                <input type="text" id="contact-phone" class="form-control" placeholder="+91 98765 43210">
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="contact-email">Email Address</label>
+                                <input type="email" id="contact-email" class="form-control" placeholder="info@saikrupadentalcare.com">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-address">Address</label>
+                        <textarea id="contact-address" class="form-control" placeholder="Main Road, Borgamanna, Karwar, Karnataka 581301"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="contact-hours">Working Hours</label>
+                                <input type="text" id="contact-hours" class="form-control" placeholder="Mon-Sat: 9:00 AM - 8:00 PM">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Password Reset Section -->
+            <div id="password-reset-section" class="content-section hidden">
+                <div class="section-header">
+                    <h2 class="section-title">Password Reset</h2>
+                    <div class="section-description">
+                        <p>Change your admin password for enhanced security</p>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="password-reset-form">
+                        <div class="form-group">
+                            <label for="current-password">Current Password</label>
+                            <div class="password-input-group">
+                                <input type="password" id="current-password" class="form-control" placeholder="Enter current password" required>
+                                <button type="button" class="password-toggle" data-action="togglePassword" data-target="current-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password">New Password</label>
+                            <div class="password-input-group">
+                                <input type="password" id="new-password" class="form-control" placeholder="Enter new password" required>
+                                <button type="button" class="password-toggle" data-action="togglePassword" data-target="new-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-requirements">
+                                <small class="text-muted">
+                                    Password requirements:
+                                    <span id="req-length" class="text-muted">○</span> 8+ characters
+                                    <span id="req-uppercase" class="text-muted">○</span> Uppercase
+                                    <span id="req-lowercase" class="text-muted">○</span> Lowercase
+                                    <span id="req-number" class="text-muted">○</span> Number
+                                    <span id="req-special" class="text-muted">○</span> Special (@$!%*?&)
+                                </small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-password">Confirm New Password</label>
+                            <div class="password-input-group">
+                                <input type="password" id="confirm-password" class="form-control" placeholder="Confirm new password" required>
+                                <button type="button" class="password-toggle" data-action="togglePassword" data-target="confirm-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" id="updatePasswordBtn">
+                                <i class="fas fa-key"></i> Update Password
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="clearPasswordFormBtn">
+                                <i class="fas fa-times"></i> Clear Form
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery Section -->
+            <div id="gallery-section" class="content-section hidden">
+                <div class="section-header">
+                    <h2 class="section-title">Photo Gallery Management</h2>
+                    <button class="btn btn-success" id="refreshGalleryBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh Gallery
+                    </button>
+                </div>
+                <div class="section-content">
+                    <div class="section-description">
+                        <p>Upload and manage clinic photos that will be displayed in the website gallery</p>
+                    </div>
+                    
+                    <!-- Photo Upload Form -->
+                    <div class="form-group">
+                        <label for="photoUpload">Upload Photos</label>
+                        <input type="file" id="photoUpload" class="form-control" multiple accept="image/*" style="padding: 8px;">
+                        <small class="form-text text-muted">
+                            <i class="fas fa-info-circle"></i> Select multiple images (max 10 files, 5MB each). Supported formats: JPG, PNG, WebP
+                        </small>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" id="uploadPhotosBtn">
+                            <i class="fas fa-upload"></i> Upload Selected Photos
+                        </button>
+                    </div>
+                    
+                    <hr style="margin: 30px 0;">
+                    
+                    <!-- Current Photos -->
+                    <h4>Current Photos</h4>
+                    <div id="galleryPhotos" class="gallery-grid">
+                        <p style="text-align: center; color: #666; margin: 20px 0;">Loading photos...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="analytics-section" class="content-section hidden">
+                <div class="section-header">
+                    <h2 class="section-title">Website Analytics</h2>
+                    <button class="btn btn-success" id="refreshAnalyticsBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div>
+                <div class="section-content">
+                    <div class="section-description">
+                        <p>Monitor website traffic, visitor behavior, and engagement metrics</p>
+                    </div>
+                    
+                    <!-- Analytics Stats -->
+                    <div class="appointments-stats">
+                        <div class="stat-card">
+                            <h3 id="totalPageViews">0</h3>
+                            <p>Total Page Views</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="uniqueVisitors">0</h3>
+                            <p>Unique Visitors</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="todayViews">0</h3>
+                            <p>Today's Views</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="avgDailyViews">0</h3>
+                            <p>Daily Average</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Analytics Details -->
+                    <div style="margin-top: 30px;">
+                        <h4>Popular Pages</h4>
+                        <div id="topPages">
+                            <p style="color: #666;">Loading page analytics...</p>
+                        </div>
+                        
+                        <h4 style="margin-top: 30px;">Recent Activity (Last 10 visits)</h4>
+                        <div id="recentActivity">
+                            <p style="color: #666;">Loading recent activity...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backup System Section -->
+            <div id="backup-section" class="content-section hidden">
+                <div class="section-header">
+                    <h2 class="section-title">Backup Management</h2>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-success" id="createBackupBtn">
+                            <i class="fas fa-plus"></i> Create Backup
+                        </button>
+                        <button class="btn btn-secondary" id="refreshBackupBtn">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="section-description">
+                        <p>Create, manage, and restore data backups. Automated backups run daily at 2 AM and every 6 hours on weekdays.</p>
+                    </div>
+                    
+                    <!-- Backup Status -->
+                    <div class="appointments-stats" style="margin-bottom: 30px;">
+                        <div class="stat-card">
+                            <h3 id="totalBackups">0</h3>
+                            <p>Total Backups</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="lastBackupTime">-</h3>
+                            <p>Last Backup</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="backupSize">-</h3>
+                            <p>Total Size</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Backup List -->
+                    <h4>Available Backups</h4>
+                    <div id="backupsList" class="dynamic-list">
+                        <p style="text-align: center; color: #666; margin: 20px 0;">Loading backups...</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Global variables
+        let websocket = null;
+        let currentContent = {};
+        // API Configuration - Update this URL when deploying to production
+        // API Configuration - Use relative URLs for production compatibility
+        const API_BASE_URL = window.location.origin; // Uses current domain automatically
+        const API_BASE = `${API_BASE_URL}/api`;
+
+        // Setup button event listeners to fix CSP violations
+        function setupButtonEventListeners() {
+            // Main action buttons
+            const previewSiteBtn = document.getElementById('previewSiteBtn');
+            if (previewSiteBtn) previewSiteBtn.addEventListener('click', previewSite);
+            
+            const refreshAppointmentsBtn = document.getElementById('refreshAppointmentsBtn');
+            if (refreshAppointmentsBtn) refreshAppointmentsBtn.addEventListener('click', refreshAppointments);
+            
+            // FAQ section buttons
+            const saveFaqBtn = document.getElementById('saveFaqBtn');
+            if (saveFaqBtn) saveFaqBtn.addEventListener('click', () => saveSection('faq'));
+            
+            const addFaqBtn = document.getElementById('addFaqBtn');
+            if (addFaqBtn) addFaqBtn.addEventListener('click', addFaq);
+            
+            // Features section buttons
+            const saveFeaturesBtn = document.getElementById('saveFeaturesBtn');
+            if (saveFeaturesBtn) saveFeaturesBtn.addEventListener('click', () => saveSection('features'));
+            
+            const togglePreviewBtn = document.getElementById('togglePreviewBtn');
+            if (togglePreviewBtn) togglePreviewBtn.addEventListener('click', togglePreview);
+            
+            const showAddFeatureModalBtn = document.getElementById('showAddFeatureModalBtn');
+            if (showAddFeatureModalBtn) showAddFeatureModalBtn.addEventListener('click', showAddFeatureModal);
+            
+            // Contact section buttons
+            const saveContactBtn = document.getElementById('saveContactBtn');
+            if (saveContactBtn) saveContactBtn.addEventListener('click', () => saveSection('contact'));
+            
+            // Remove old password toggle event listeners since we're using event delegation now
+            // const toggleCurrentPassword = document.getElementById('toggleCurrentPassword');
+            // if (toggleCurrentPassword) toggleCurrentPassword.addEventListener('click', function() {
+            //     togglePasswordVisibility('current-password', this);
+            // });
+            
+            // const toggleNewPassword = document.getElementById('toggleNewPassword');
+            // if (toggleNewPassword) toggleNewPassword.addEventListener('click', function() {
+            //     togglePasswordVisibility('new-password', this);
+            // });
+            
+            // const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+            // if (toggleConfirmPassword) toggleConfirmPassword.addEventListener('click', function() {
+            //     togglePasswordVisibility('confirm-password', this);
+            // });
+            
+            const updatePasswordBtn = document.getElementById('updatePasswordBtn');
+            if (updatePasswordBtn) updatePasswordBtn.addEventListener('click', updatePassword);
+            
+            const clearPasswordFormBtn = document.getElementById('clearPasswordFormBtn');
+            if (clearPasswordFormBtn) clearPasswordFormBtn.addEventListener('click', clearPasswordForm);
+
+            // Gallery section buttons
+            const uploadPhotosBtn = document.getElementById('uploadPhotosBtn');
+            if (uploadPhotosBtn) uploadPhotosBtn.addEventListener('click', uploadPhotos);
+            
+            const refreshGalleryBtn = document.getElementById('refreshGalleryBtn');
+            if (refreshGalleryBtn) refreshGalleryBtn.addEventListener('click', loadGallery);
+            
+            // Analytics section buttons
+            const refreshAnalyticsBtn = document.getElementById('refreshAnalyticsBtn');
+            if (refreshAnalyticsBtn) refreshAnalyticsBtn.addEventListener('click', loadAnalytics);
+            
+            // Backup section buttons
+            const createBackupBtn = document.getElementById('createBackupBtn');
+            if (createBackupBtn) createBackupBtn.addEventListener('click', createBackup);
+            
+            const refreshBackupBtn = document.getElementById('refreshBackupBtn');
+            if (refreshBackupBtn) refreshBackupBtn.addEventListener('click', loadBackups);
+
+            // Logout button
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) logoutBtn.addEventListener('click', function() {
+                console.log('Logout button clicked!');
+                logout();
+            });
+
+            // Event delegation for dynamically generated buttons
+            document.addEventListener('click', function(e) {
+                try {
+                    console.log('Click event detected:', e.target);
+                    console.log('Click target tagName:', e.target.tagName);
+                    console.log('Click target classes:', e.target.className);
+                    
+                    const target = e.target.closest('[data-action]');
+                    console.log('Target with data-action:', target);
+                    
+                    if (!target) {
+                        console.log('No target with data-action found');
+                        return;
+                    }
+
+                    const action = target.getAttribute('data-action');
+                    const id = target.getAttribute('data-id');
+                    const index = target.getAttribute('data-index');
+                    const status = target.getAttribute('data-status');
+                    const icon = target.getAttribute('data-icon');
+
+                    console.log('Button clicked - Action:', action, 'ID:', id, 'Status:', status);
+                    console.log('All target attributes:', {
+                        'data-action': action,
+                        'data-id': id,
+                        'data-index': index,
+                        'data-status': status,
+                        'data-icon': icon
+                    });
+
+                    switch (action) {
+                        case 'editFaq':
+                            editFaq(parseInt(index));
+                            break;
+                        case 'deleteFaq':
+                            deleteFaq(parseInt(index));
+                            break;
+                        case 'closeEditFaqModal':
+                            document.getElementById('editFaqModal').style.display = 'none';
+                            break;
+                        case 'cancelEditFaq':
+                            document.getElementById('editFaqModal').style.display = 'none';
+                            break;
+                        case 'updateFaq':
+                            updateFaq();
+                            break;
+                        case 'removeFeature':
+                            removeFeature(parseInt(index));
+                            break;
+                        case 'deleteAppointment':
+                            console.log('Delete appointment called for ID:', id);
+                            deleteAppointment(parseInt(id));
+                            break;
+                        case 'updateAppointmentStatus':
+                            console.log('Update appointment status called for ID:', id, 'Status:', status);
+                            updateAppointmentStatus(parseInt(id), status);
+                            break;
+                        case 'selectIcon':
+                            selectIcon(icon);
+                            break;
+                        case 'closeModal':
+                            console.log('Close modal called');
+                            closeModal();
+                            break;
+                        case 'togglePassword':
+                            const targetId = target.getAttribute('data-target');
+                            if (targetId) {
+                                togglePasswordVisibility(targetId, target);
+                            }
+                            break;
+                        case 'retryLoadAppointments':
+                            loadAppointments();
+                            break;
+                        case 'deletePhoto':
+                            deletePhoto(id);
+                            break;
+                        case 'restoreBackup':
+                            restoreBackup(target.getAttribute('data-filename'));
+                            break;
+                        case 'deleteBackup':
+                            deleteBackup(target.getAttribute('data-filename'));
+                            break;
+                        case 'formatText':
+                            const format = target.getAttribute('data-format');
+                            if (format) {
+                                formatText(format);
+                            }
+                            break;
+                        case 'saveNewFeature':
+                            saveNewFeature();
+                            break;
+                        case 'saveEditedFeature':
+                            const editIndex = target.getAttribute('data-index');
+                            if (editIndex !== null) {
+                                saveEditedFeature(parseInt(editIndex));
+                            }
+                            break;
+                        case 'editFeature':
+                            const featureIndex = target.getAttribute('data-index');
+                            if (featureIndex !== null) {
+                                editFeature(parseInt(featureIndex));
+                            }
+                            break;
+                        case 'confirmStatusUpdate':
+                            console.log('Confirm status update called for appointment:', target.getAttribute('data-appointment-id'), 'Status:', target.getAttribute('data-status'));
+                            const appointmentId = target.getAttribute('data-appointment-id');
+                            const newStatus = target.getAttribute('data-status');
+                            if (appointmentId && newStatus) {
+                                confirmStatusUpdate(parseInt(appointmentId), newStatus);
+                            }
+                            break;
+
+                        default:
+                            console.log('Unknown action:', action);
+                    }
+                } catch (error) {
+                    console.error('Error in event delegation handler:', error);
+                    console.error('Error stack:', error.stack);
+                }
+            });
+        }
+
+        // Initialize the admin panel
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeWebSocket();
+            loadAllContent();
+            setupNavigation();
+            // Show appointments section by default
+            showSection('appointments');
+            
+            // Add event listeners for buttons to fix CSP violations
+            setupButtonEventListeners();
+        });
+
+        // WebSocket connection
+        function initializeWebSocket() {
+            try {
+                // Dynamic WebSocket URL that works in any hosting environment
+                const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+                const wsUrl = `${wsProtocol}//${window.location.host}`;
+                websocket = new WebSocket(wsUrl);
+                
+                websocket.onopen = function() {
+                    // Connection established - no notification needed
+                };
+                
+                websocket.onmessage = function(event) {
+                    const data = JSON.parse(event.data);
+                    if (data.type === 'contentUpdate') {
+                        showAlert('Content updated successfully!', 'success');
+                        // Update the last updated timestamp only if element exists
+                        const lastUpdateElement = document.getElementById('lastUpdate');
+                        if (lastUpdateElement) {
+                            lastUpdateElement.textContent = new Date().toLocaleString();
+                        }
+                        // Reload content to reflect changes in UI
+                        loadAllContent();
+                    } else if (data.type === 'appointment') {
+                        handleAppointmentNotification(data.data);
+                    }
+                };
+                
+                websocket.onclose = function() {
+                    // Connection lost - attempt to reconnect silently
+                    setTimeout(initializeWebSocket, 3000);
+                };
+                
+                websocket.onerror = function() {
+                    // Connection error - handle silently
+                };
+            } catch (error) {
+                // WebSocket connection failed - handle silently
+            }
+        }
+
+        // Navigation setup
+        function setupNavigation() {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Update active nav
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding section
+                    const section = this.dataset.section;
+                    showSection(section);
+                });
+            });
+        }
+
+        // Show specific section
+        function showSection(sectionName) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            const targetSection = document.getElementById(sectionName + '-section');
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                
+                // Load data when sections are shown
+                if (sectionName === 'appointments') {
+                    loadAppointments();
+                } else if (sectionName === 'gallery') {
+                    loadGallery();
+                } else if (sectionName === 'analytics') {
+                    loadAnalytics();
+                } else if (sectionName === 'backup') {
+                    loadBackups();
+                }
+            }
+        }
+
+        // Load all content from API
+        async function loadAllContent() {
+            try {
+                // Create AbortController for timeout
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
+                
+                // Load general content
+                const response = await fetch(`${API_BASE}/content`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeoutId);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    currentContent = data.data || {};
+                } else {
+                    console.warn('Could not load general content, using defaults');
+                    currentContent = {};
+                }
+                
+                // Load contact information separately using the new API
+                try {
+                    const contactController = new AbortController();
+                    const contactTimeoutId = setTimeout(() => contactController.abort(), 10000);
+                    
+                    const contactResponse = await fetch(`${API_BASE}/contact-info`, {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        signal: contactController.signal
+                    });
+                    
+                    clearTimeout(contactTimeoutId);
+                    
+                    if (contactResponse.ok) {
+                        const contactData = await contactResponse.json();
+                        if (contactData.success && contactData.data) {
+                            currentContent.contact = contactData.data;
+                        }
+                    }
+                } catch (contactError) {
+                    console.warn('Could not load contact information:', contactError);
+                }
+                
+                // Initialize with default contact structure if not available
+                if (!currentContent.contact) {
+                    currentContent.contact = {
+                        heading: "Reach out to us",
+                        items: [
+                            { icon: "📍", title: "Address:", content: "Main Road, Borigumma, Koraput, Odisha" },
+                            { icon: "📞", title: "Phone:", content: "+91 9876543210" },
+                            { icon: "✉️", title: "Email:", content: "contact@saikrupadentalcare.com" },
+                            { icon: "🕐", title: "Hours:", content: "Mon - Sat: 9 AM - 7 PM" }
+                        ]
+                    };
+                }
+                
+                // Initialize features if not available
+                if (!currentContent.features) {
+                    currentContent.features = {
+                        heading: "What makes us different",
+                        subtitle: "Our unique approach to dental care",
+                        items: [
+                            { icon: "👨‍⚕️", title: "Experienced team", description: "Our doctors have 15+ years of expertise, ensuring expert care." },
+                            { icon: "❤️", title: "Comfort-first approach", description: "Relax with comfort amenities, gentle care, and a friendly staff." },
+                            { icon: "💻", title: "Advanced technology", description: "We use advanced tech for precise diagnostics, treatment, outcomes." },
+                            { icon: "📋", title: "Personalized treatment", description: "Every smile is unique — we create personalized care plans for your goals." }
+                        ]
+                    };
+                }
+                
+                // Initialize FAQ if not available
+                if (!currentContent.faq) {
+                    currentContent.faq = {
+                        heading: "Frequently Asked Questions",
+                        items: [
+                            { question: "What are your operating hours?", answer: "We are open Monday to Saturday from 9 AM to 7 PM. We are closed on Sundays and public holidays." },
+                            { question: "Do you accept insurance?", answer: "Yes, we accept most major dental insurance plans. Please contact us to verify your specific coverage." },
+                            { question: "How do I book an appointment?", answer: "You can book an appointment through our website, call us directly, or visit our clinic in person." }
+                        ]
+                    };
+                }
+                
+                populateAllForms();
+                showAlert('Content loaded successfully', 'success');
+                
+            } catch (error) {
+                console.error('Error loading content:', error);
+                
+                // Handle different error types
+                let errorMessage = 'Failed to load content';
+                if (error.name === 'AbortError') {
+                    errorMessage = 'Request timed out - please check your connection';
+                } else if (error.message.includes('fetch')) {
+                    errorMessage = 'Unable to connect to server - please check if the API is running';
+                } else {
+                    errorMessage = `Failed to load content: ${error.message}`;
+                }
+                
+                showAlert(errorMessage, 'warning');
+                
+                // Load fallback content
+                loadFallbackContent();
+            }
+        }
+        
+        // Load fallback content when API is unavailable
+        function loadFallbackContent() {
+            console.log('Loading fallback content');
+            
+            currentContent = {
+                faq: {
+                    heading: "Frequently Asked Questions",
+                    items: [
+                        { question: "What are your operating hours?", answer: "We are open Monday to Saturday from 9 AM to 7 PM. We are closed on Sundays and public holidays." },
+                        { question: "Do you accept insurance?", answer: "Yes, we accept most major dental insurance plans. Please contact us to verify your specific coverage." },
+                        { question: "How do I book an appointment?", answer: "You can book an appointment through our website, call us directly, or visit our clinic in person." }
+                    ]
+                },
+                features: {
+                    heading: "What makes us different",
+                    subtitle: "Our unique approach to dental care",
+                    items: [
+                        { icon: "👨‍⚕️", title: "Experienced team", description: "Our doctors have 15+ years of expertise, ensuring expert care." },
+                        { icon: "❤️", title: "Comfort-first approach", description: "Relax with comfort amenities, gentle care, and a friendly staff." },
+                        { icon: "💻", title: "Advanced technology", description: "We use advanced tech for precise diagnostics, treatment, outcomes." },
+                        { icon: "📋", title: "Personalized treatment", description: "Every smile is unique — we create personalized care plans for your goals." }
+                    ]
+                },
+                contact: {
+                    heading: "Reach out to us",
+                    items: [
+                        { icon: "📍", title: "Address:", content: "Main Road, Borigumma, Koraput, Odisha" },
+                        { icon: "📞", title: "Phone:", content: "+91 9876543210" },
+                        { icon: "✉️", title: "Email:", content: "contact@saikrupadentalcare.com" },
+                        { icon: "🕐", title: "Hours:", content: "Mon - Sat: 9 AM - 7 PM" }
+                    ]
+                }
+            };
+            
+            populateAllForms();
+        }
+
+        // Populate all forms with current content
+        function populateAllForms() {
+            // FAQ content
+            if (currentContent.faq) {
+                document.getElementById('faq-heading').value = currentContent.faq.heading || '';
+                document.getElementById('faq-description').value = currentContent.faq.subtitle || '';
+                renderFaqList();
+            }
+
+            // Contact content
+            if (currentContent.contact) {
+                document.getElementById('contact-heading').value = currentContent.contact.heading || '';
+                // Map contact items to form fields
+                const contactItems = currentContent.contact.items || [];
+                const phoneItem = contactItems.find(item => item.title === 'Phone:');
+                const emailItem = contactItems.find(item => item.title === 'Email:');
+                const addressItem = contactItems.find(item => item.title === 'Address:');
+                const hoursItem = contactItems.find(item => item.title === 'Hours:');
+                
+                document.getElementById('contact-phone').value = phoneItem ? phoneItem.content : '';
+                document.getElementById('contact-email').value = emailItem ? emailItem.content : '';
+                document.getElementById('contact-address').value = addressItem ? addressItem.content : '';
+                document.getElementById('contact-hours').value = hoursItem ? hoursItem.content : '';
+            }
+            
+            // Features content
+            if (currentContent.features) {
+                document.getElementById('features-heading').value = currentContent.features.heading || '';
+                document.getElementById('features-subtitle').value = currentContent.features.subtitle || '';
+                renderFeaturesList();
+            }
+        }
+
+        // Render FAQ list
+        function renderFaqList() {
+            const container = document.getElementById('faqList');
+            container.innerHTML = '';
+            
+            if (currentContent.faq && currentContent.faq.items) {
+                currentContent.faq.items.forEach((faq, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'list-item';
+                    item.innerHTML = `
+                        <div class="item-content">
+                            <strong>${faq.question}</strong><br>
+                            <small>${faq.answer}</small>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn btn-primary btn-sm" data-action="editFaq" data-index="${index}" title="Edit FAQ">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" data-action="removeFaq" data-index="${index}" title="Delete FAQ">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    
+                    // Add event listeners to the buttons
+                    const editBtn = item.querySelector('[data-action="editFaq"]');
+                    const removeBtn = item.querySelector('[data-action="removeFaq"]');
+                    
+                    if (editBtn) editBtn.addEventListener('click', () => editFaq(index));
+                    if (removeBtn) removeBtn.addEventListener('click', () => removeFaq(index));
+                    
+                    container.appendChild(item);
+                });
+            }
+        }
+
+        // Edit FAQ function
+        function editFaq(index) {
+            console.log('editFaq called with index:', index);
+            const faq = currentContent.faq.items[index];
+            if (!faq) return;
+            
+            // Create modal for editing
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Edit FAQ</h3>
+                        <button class="modal-close" id="closeEditFaqModal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="editFaqQuestion">Question</label>
+                            <input type="text" id="editFaqQuestion" class="form-control" value="${faq.question.replace(/"/g, '&quot;')}">
+                        </div>
+                        <div class="form-group">
+                            <label for="editFaqAnswer">Answer</label>
+                            <textarea id="editFaqAnswer" class="form-control" rows="4">${faq.answer.replace(/"/g, '&quot;')}</textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" id="cancelEditFaq">Cancel</button>
+                        <button class="btn btn-primary" id="updateFaqBtn">Update FAQ</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Add event listeners
+            const closeBtn = modal.querySelector('#closeEditFaqModal');
+            const cancelBtn = modal.querySelector('#cancelEditFaq');
+            const updateBtn = modal.querySelector('#updateFaqBtn');
+            
+            if (closeBtn) closeBtn.addEventListener('click', closeModal);
+            if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+            if (updateBtn) updateBtn.addEventListener('click', () => updateFaq(index));
+            modal.style.display = 'flex';
+        }
+
+        // Update FAQ function
+        function updateFaq(index) {
+            const question = document.getElementById('editFaqQuestion').value.trim();
+            const answer = document.getElementById('editFaqAnswer').value.trim();
+            
+            if (!question || !answer) {
+                showAlert('Please fill in both question and answer fields', 'error');
+                return;
+            }
+            
+            currentContent.faq.items[index] = {
+                question: question,
+                answer: answer
+            };
+            
+            renderFaqList();
+            closeModal();
+            showAlert('FAQ updated! Don\'t forget to save changes.', 'success');
+        }
+
+        // Close modal function
+
+
+        // Save section content
+        async function saveSection(sectionName) {
+            console.log('saveSection called with:', sectionName);
+            const sectionData = {};
+            
+            switch(sectionName) {
+                case 'faq':
+                    sectionData.heading = document.getElementById('faq-heading').value;
+                    sectionData.subtitle = document.getElementById('faq-description').value;
+                    sectionData.items = currentContent.faq?.items || [];
+                    break;
+                    
+                case 'features':
+                    const featuresHeading = document.getElementById('features-heading').value;
+                    const featuresSubtitle = document.getElementById('features-subtitle').value;
+                    
+                    // Validate required fields
+                    if (!featuresHeading.trim()) {
+                        showAlert('Features heading is required', 'error');
+                        return;
+                    }
+                    
+                    sectionData.heading = featuresHeading.trim();
+                    if (featuresSubtitle.trim()) {
+                        sectionData.subtitle = featuresSubtitle.trim();
+                    }
+                    // Save to 'cards' array instead of 'items' to match what the main website displays
+                    sectionData.cards = currentContent.features?.cards || [];
+                    sectionData.items = currentContent.features?.items || [];
+                    break;
+                    
+                case 'contact':
+                    const contactHeading = document.getElementById('contact-heading').value;
+                    const phone = document.getElementById('contact-phone').value;
+                    const email = document.getElementById('contact-email').value;
+                    const address = document.getElementById('contact-address').value;
+                    const hours = document.getElementById('contact-hours').value;
+                    
+                    // Validate required fields
+                    if (!contactHeading.trim()) {
+                        showAlert('Contact heading is required', 'error');
+                        return;
+                    }
+                    
+                    if (!phone.trim() || !email.trim() || !address.trim() || !hours.trim()) {
+                        showAlert('All contact fields are required', 'error');
+                        return;
+                    }
+                    
+                    // Validate email format
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        showAlert('Please enter a valid email address', 'error');
+                        return;
+                    }
+                    
+                    // Validate phone format (basic validation)
+                    const phoneRegex = /^[\+]?[1-9][\d\s\-\(\)]{8,15}$/;
+                    if (!phoneRegex.test(phone)) {
+                        showAlert('Please enter a valid phone number', 'error');
+                        return;
+                    }
+                    
+                    sectionData.heading = contactHeading.trim();
+                    sectionData.items = [
+                        { icon: "📍", title: "Address:", content: address.trim() },
+                        { icon: "📞", title: "Phone:", content: phone.trim() },
+                        { icon: "✉️", title: "Email:", content: email.trim() },
+                        { icon: "🕐", title: "Hours:", content: hours.trim() }
+                    ];
+                    
+                    // Use the new contact-specific API endpoint
+                    try {
+                        const response = await fetch(`${API_BASE}/contact-info`, {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-Token': csrfToken
+                            },
+                            body: JSON.stringify(sectionData)
+                        });
+                        
+                        const result = await response.json();
+                        
+                        if (response.ok && result.success) {
+                            currentContent[sectionName] = result.data;
+                            showAlert(result.message || 'Contact information saved successfully!', 'success');
+                            // Repopulate the form with updated data
+                            populateAllForms();
+                            // Update the last updated timestamp only if element exists
+                            const lastUpdateElement = document.getElementById('lastUpdate');
+                            if (lastUpdateElement) {
+                                lastUpdateElement.textContent = new Date().toLocaleString();
+                            }
+                        } else {
+                            throw new Error(result.error || result.details?.join(', ') || 'Failed to save contact information');
+                        }
+                    } catch (error) {
+                        showAlert('Failed to save contact information: ' + error.message, 'error');
+                    }
+                    return; // Exit early for contact section
+            }
+            
+            // Handle other sections (FAQ, etc.)
+            try {
+                console.log('Saving section:', sectionName, 'with data:', sectionData);
+                const response = await fetch(`${API_BASE}/content/${sectionName}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': csrfToken
+                    },
+                    body: JSON.stringify(sectionData)
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    console.log('Save response:', result);
+                    currentContent[sectionName] = sectionData;
+                    showAlert(`${sectionName.charAt(0).toUpperCase() + sectionName.slice(1)} section saved successfully!`, 'success');
+                } else {
+                    throw new Error('Failed to save section');
+                }
+            } catch (error) {
+                console.error('Save error:', error);
+                showAlert('Failed to save: ' + error.message, 'error');
+            }
+        }
+
+        // Add new FAQ
+        function addFaq() {
+            console.log('addFaq called');
+            const question = document.getElementById('newFaqQuestion').value.trim();
+            const answer = document.getElementById('newFaqAnswer').value.trim();
+            
+            if (!question || !answer) {
+                showAlert('Please fill in both question and answer fields', 'error');
+                return;
+            }
+            
+            if (!currentContent.faq) {
+                currentContent.faq = { items: [] };
+            }
+            
+            const newFaq = {
+                question: question,
+                answer: answer
+            };
+            
+            currentContent.faq.items.push(newFaq);
+            
+            // Clear form
+            document.getElementById('newFaqQuestion').value = '';
+            document.getElementById('newFaqAnswer').value = '';
+            
+            renderFaqList();
+            showAlert('FAQ added! Don\'t forget to save changes.', 'success');
+        }
+
+        // Remove FAQ
+        function removeFaq(index) {
+            if (confirm('Are you sure you want to remove this FAQ?')) {
+                currentContent.faq.items.splice(index, 1);
+                renderFaqList();
+                showAlert('FAQ removed! Don\'t forget to save changes.', 'success');
+            }
+         }
+
+        // Render Features list
+        function renderFeaturesList() {
+            const container = document.getElementById('featuresList');
+            container.innerHTML = '';
+            
+            if (currentContent.features && currentContent.features.cards) {
+                currentContent.features.cards.forEach((feature, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'list-item';
+                    item.innerHTML = `
+                        <div class="item-content">
+                            <strong>${feature.title}</strong><br>
+                            <small>${feature.description}</small>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn btn-danger btn-sm" data-action="removeFeature" data-index="${index}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    
+                    // Add event listener to the remove button
+                    const removeBtn = item.querySelector('[data-action="removeFeature"]');
+                    if (removeBtn) removeBtn.addEventListener('click', () => removeFeature(index));
+                    
+                    container.appendChild(item);
+                });
+            }
+        }
+
+        // Add new Feature - removed old prompt-based version, using modal instead
+
+        // Remove Feature
+        function removeFeature(index) {
+            if (currentContent.features && currentContent.features.cards) {
+                currentContent.features.cards.splice(index, 1);
+                renderFeaturesList();
+                showAlert('Feature removed! Don\'t forget to save changes.', 'success');
+            }
+        }
+
+        // Handle appointment notifications
+        function handleAppointmentNotification(appointmentData) {
+            switch (appointmentData.type) {
+                case 'new_appointment':
+                    showAlert(`New appointment from ${appointmentData.appointment.fullName}!`, 'success');
+                    // Update pending count if visible
+                    if (document.getElementById('pendingCount')) {
+                        document.getElementById('pendingCount').textContent = appointmentData.totalPending;
+                    }
+                    // Refresh appointments list if currently viewing appointments
+                    if (!document.getElementById('appointments-section').classList.contains('hidden')) {
+                        loadAppointments();
+                    }
+                    break;
+                    
+                case 'status_update':
+                    showAlert(`Appointment #${appointmentData.appointment.id} status changed to ${appointmentData.newStatus}`, 'success');
+                    // Refresh appointments list if currently viewing appointments
+                    if (!document.getElementById('appointments-section').classList.contains('hidden')) {
+                        loadAppointments();
+                    }
+                    break;
+                    
+                case 'appointment_deleted':
+                    showAlert(`Appointment #${appointmentData.appointmentId} has been deleted`, 'success');
+                    // Refresh appointments list if currently viewing appointments
+                    if (!document.getElementById('appointments-section').classList.contains('hidden')) {
+                        loadAppointments();
+                    }
+                    break;
+            }
+        }
+
+        // Appointment Management Functions
+        let allAppointments = [];
+        let filteredAppointments = [];
+
+        // Load appointments from API
+        async function loadAppointments() {
+            try {
+                console.log('Loading appointments from:', `${API_BASE}/appointments`);
+                
+                // Create AbortController for timeout
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
+                
+                const response = await fetch(`${API_BASE}/appointments`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeoutId);
+                console.log('Appointments response status:', response.status);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Appointments data received:', data);
+                    
+                    // Validate response structure
+                    if (data && data.success !== false) {
+                        allAppointments = data.data || [];
+                        filteredAppointments = [...allAppointments];
+                        updateAppointmentStats(data.stats);
+                        renderAppointmentsList();
+                        return;
+                    } else {
+                        throw new Error(data.message || 'Invalid response format');
+                    }
+                } else {
+                    const errorText = await response.text();
+                    console.error('Failed to load appointments, status:', response.status, 'response:', errorText);
+                    throw new Error(`HTTP ${response.status}: ${errorText || 'Server error'}`);
+                }
+            } catch (error) {
+                console.error('Error loading appointments:', error);
+                
+                // Handle different error types
+                let errorMessage = 'Failed to load appointments';
+                if (error.name === 'AbortError') {
+                    errorMessage = 'Request timed out - please check your connection';
+                } else if (error.message.includes('fetch')) {
+                    errorMessage = 'Unable to connect to server - please check if the API is running';
+                } else {
+                    errorMessage = `Failed to load appointments: ${error.message}`;
+                }
+                
+                showAlert(errorMessage, 'error');
+                
+                // Load fallback content
+                loadFallbackAppointmentData();
+            }
+        }
+        
+        // Load fallback appointment data when API is unavailable
+        function loadFallbackAppointmentData() {
+            console.log('Loading fallback appointment data with test appointments');
+            
+            // Set test appointments for button testing
+            allAppointments = [
+                {
+                    id: 1,
+                    fullName: "John Doe",
+                    phoneNumber: "123-456-7890",
+                    preferredDate: "2024-01-15",
+                    message: "Need consultation",
+                    status: "pending",
+                    createdAt: "2024-01-10",
+                    adminNotes: null
+                },
+                {
+                    id: 2,
+                    fullName: "Jane Smith",
+                    phoneNumber: "987-654-3210",
+                    preferredDate: "2024-01-20",
+                    message: "Follow-up appointment",
+                    status: "active",
+                    createdAt: "2024-01-12",
+                    adminNotes: "Confirmed via phone"
+                }
+            ];
+            filteredAppointments = [...allAppointments];
+            
+            // Set test stats
+            const testStats = {
+                total: 2,
+                pending: 1,
+                active: 1,
+                review: 0,
+                completed: 0,
+                rejected: 0,
+                lifetimeAppointments: 2
+            };
+            
+            updateAppointmentStats(testStats);
+            renderAppointmentsList();
+        }
+
+        // Update appointment statistics
+        function updateAppointmentStats(stats) {
+            if (stats) {
+                document.getElementById('totalAppointments').textContent = stats.total || 0;
+                document.getElementById('pendingCount').textContent = stats.pending || 0;
+                document.getElementById('confirmedCount').textContent = stats.active || 0;
+                document.getElementById('completedCount').textContent = stats.completed || 0;
+                document.getElementById('lifetimeCount').textContent = stats.lifetimeAppointments || 0;
+            }
+        }
+
+        // Render appointments list
+        function renderAppointmentsList() {
+            console.log('renderAppointmentsList called with', filteredAppointments.length, 'appointments');
+            const container = document.getElementById('appointmentsList');
+            
+            if (filteredAppointments.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666; margin: 20px 0;">No appointments found</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            
+            filteredAppointments.forEach(appointment => {
+                console.log('Rendering appointment:', appointment.id, 'Status:', appointment.status);
+                const item = document.createElement('div');
+                item.className = 'list-item';
+                item.style.borderLeft = `4px solid ${getStatusColor(appointment.status)}`;
+                
+                const statusBadge = getStatusBadge(appointment.status);
+                const formattedDate = new Date(appointment.preferredDate).toLocaleDateString();
+                const createdDate = new Date(appointment.createdAt).toLocaleDateString();
+                
+                // Create the content div
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'item-content';
+                contentDiv.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+                        <div>
+                            <strong style="font-size: 16px;">${appointment.fullName}</strong>
+                            ${statusBadge}
+                        </div>
+                        <small style="color: #666;">ID: #${appointment.id}</small>
+                    </div>
+                    <div style="margin-bottom: 8px;">
+                        <strong>📞 Phone:</strong> ${appointment.phoneNumber}<br>
+                        <strong>📅 Preferred Date:</strong> ${formattedDate}<br>
+                        <strong>📝 Message:</strong> ${appointment.message || 'No message'}<br>
+                        <strong>🕐 Booked:</strong> ${createdDate}
+                        ${appointment.adminNotes ? `<br><strong>📋 Admin Notes:</strong> ${appointment.adminNotes}` : ''}
+                    </div>
+                `;
+                
+                // Create the actions div and add buttons using DOM methods (like test button)
+                const actionsDiv = document.createElement('div');
+                actionsDiv.className = 'item-actions';
+                actionsDiv.style.cssText = 'flex-direction: column; gap: 5px; min-width: 120px;';
+                
+                // Create action buttons using DOM methods instead of innerHTML
+                const actionButtons = createActionButtons(appointment);
+                actionButtons.forEach(button => {
+                    actionsDiv.appendChild(button);
+                });
+                
+                // Append both divs to the item
+                item.appendChild(contentDiv);
+                item.appendChild(actionsDiv);
+                container.appendChild(item);
+            });
+            
+            console.log('Finished rendering appointments. Checking for buttons with data-action...');
+            const buttonsWithAction = container.querySelectorAll('[data-action]');
+            console.log('Found', buttonsWithAction.length, 'buttons with data-action attributes');
+            buttonsWithAction.forEach((btn, index) => {
+                console.log(`Button ${index + 1}:`, btn.getAttribute('data-action'), btn.getAttribute('data-id'), btn.getAttribute('data-status'));
+            });
+        }
+
+        // Get status color
+        function getStatusColor(status) {
+            const colors = {
+                pending: '#ffc107',
+                active: '#17a2b8',
+                review: '#dc3545',
+                completed: '#28a745',
+                rejected: '#6c757d'
+            };
+            return colors[status] || '#6c757d';
+        }
+
+        // Get status badge
+        function getStatusBadge(status) {
+            const badges = {
+                pending: '<span style="background: #fff3cd; color: #856404; padding: 2px 8px; border-radius: 12px; font-size: 12px; margin-left: 10px;">Pending</span>',
+                active: '<span style="background: #d1ecf1; color: #0c5460; padding: 2px 8px; border-radius: 12px; font-size: 12px; margin-left: 10px;">Active</span>',
+                review: '<span style="background: #f8d7da; color: #721c24; padding: 2px 8px; border-radius: 12px; font-size: 12px; margin-left: 10px;">Review</span>',
+                completed: '<span style="background: #d4edda; color: #155724; padding: 2px 8px; border-radius: 12px; font-size: 12px; margin-left: 10px;">Completed</span>',
+                rejected: '<span style="background: #e2e3e5; color: #383d41; padding: 2px 8px; border-radius: 12px; font-size: 12px; margin-left: 10px;">Rejected</span>'
+            };
+            return badges[status] || badges.pending;
+        }
+
+        // Create action buttons using DOM methods (like the working test button)
+        function createActionButtons(appointment) {
+            console.log('createActionButtons called for appointment:', appointment.id, 'status:', appointment.status);
+            const buttons = [];
+
+            // Helper function to create a button
+            function createButton(className, action, id, status, title, iconClass) {
+                const button = document.createElement('button');
+                button.className = className;
+                button.setAttribute('data-action', action);
+                button.setAttribute('data-id', id);
+                if (status) button.setAttribute('data-status', status);
+                button.title = title;
+                button.innerHTML = `<i class="${iconClass}"></i>`;
+                return button;
+            }
+
+            // Create status-specific buttons
+            switch (appointment.status) {
+                case 'pending':
+                    buttons.push(createButton('btn btn-success btn-sm', 'updateAppointmentStatus', appointment.id, 'active', 'Confirm', 'fas fa-check'));
+                    buttons.push(createButton('btn btn-secondary btn-sm', 'updateAppointmentStatus', appointment.id, 'rejected', 'Reject', 'fas fa-times'));
+                    break;
+                case 'active':
+                    buttons.push(createButton('btn btn-primary btn-sm', 'updateAppointmentStatus', appointment.id, 'review', 'Mark for Review', 'fas fa-eye'));
+                    buttons.push(createButton('btn btn-success btn-sm', 'updateAppointmentStatus', appointment.id, 'completed', 'Complete', 'fas fa-check-double'));
+                    break;
+                case 'review':
+                    buttons.push(createButton('btn btn-success btn-sm', 'updateAppointmentStatus', appointment.id, 'completed', 'Complete', 'fas fa-check-double'));
+                    buttons.push(createButton('btn btn-primary btn-sm', 'updateAppointmentStatus', appointment.id, 'active', 'Back to Active', 'fas fa-undo'));
+                    break;
+            }
+
+            // Always add delete button (except for completed/rejected)
+            if (appointment.status !== 'completed' && appointment.status !== 'rejected') {
+                buttons.push(createButton('btn btn-danger btn-sm', 'deleteAppointment', appointment.id, null, 'Delete', 'fas fa-trash'));
+            }
+
+            console.log('createActionButtons created', buttons.length, 'buttons for appointment', appointment.id);
+            return buttons;
+        }
+
+        // Legacy function for backward compatibility (now calls createActionButtons)
+        function getActionButtons(appointment) {
+            const buttons = createActionButtons(appointment);
+            return buttons.map(btn => btn.outerHTML).join('\n');
+        }
+
+        // Show admin notes modal
+        function showAdminNotesModal(appointmentId, newStatus) {
+            console.log('🔧 showAdminNotesModal called with:', appointmentId, newStatus);
+            
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 500px;">
+                    <div class="modal-header">
+                        <h3>Update Appointment Status</h3>
+                        <button class="modal-close" data-action="closeModal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Updating appointment status to: <strong>${newStatus}</strong></p>
+                        <div class="form-group">
+                            <label>Admin Notes (Optional)</label>
+                            <textarea id="adminNotesInput" class="form-control" rows="4" 
+                                     placeholder="Add any notes about this status change..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-action="closeModal">Cancel</button>
+                        <button class="btn btn-primary" data-action="confirmStatusUpdate" 
+                                data-appointment-id="${appointmentId}" data-status="${newStatus}">
+                            Update Status
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            console.log('🔧 Modal created, appending to body...');
+            document.body.appendChild(modal);
+            
+            // CRITICAL FIX: Show the modal by setting display to flex
+            modal.style.display = 'flex';
+            console.log('🔧 Modal display set to flex');
+            
+            // Debug: Check if buttons have correct attributes
+            setTimeout(() => {
+                const modalButtons = modal.querySelectorAll('[data-action]');
+                console.log('🔧 Modal buttons found:', modalButtons.length);
+                modalButtons.forEach((btn, index) => {
+                    console.log(`🔧 Button ${index + 1}:`, {
+                        action: btn.getAttribute('data-action'),
+                        appointmentId: btn.getAttribute('data-appointment-id'),
+                        status: btn.getAttribute('data-status'),
+                        text: btn.textContent.trim()
+                    });
+                });
+            }, 50);
+            
+            // Focus on the textarea
+            setTimeout(() => {
+                const textarea = document.getElementById('adminNotesInput');
+                if (textarea) {
+                    textarea.focus();
+                    console.log('🔧 Textarea focused');
+                } else {
+                    console.error('🔧 Textarea not found!');
+                }
+            }, 100);
+        }
+
+        // Update appointment status
+        async function updateAppointmentStatus(appointmentId, newStatus) {
+            showAdminNotesModal(appointmentId, newStatus);
+        }
+
+        // Confirm status update with notes
+        async function confirmStatusUpdate(appointmentId, newStatus) {
+            console.log('confirmStatusUpdate function called with:', appointmentId, newStatus);
+            const adminNotes = document.getElementById('adminNotesInput').value.trim();
+            console.log('Admin notes:', adminNotes);
+            console.log('CSRF Token available:', csrfToken);
+            
+            try {
+                const response = await fetch(`${API_BASE}/appointments/${appointmentId}`, {
+                    method: 'PATCH',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': csrfToken
+                    },
+                    body: JSON.stringify({ 
+                        status: newStatus,
+                        adminNotes: adminNotes || undefined
+                    })
+                });
+
+                console.log('API response status:', response.status);
+                console.log('API response ok:', response.ok);
+
+                if (response.ok) {
+                    closeModal();
+                    showAlert(`Appointment status updated to ${newStatus}`, 'success');
+                    await loadAppointments(); // Reload to get updated data
+                } else {
+                    const errorText = await response.text();
+                    console.error('API error response:', errorText);
+                    throw new Error('Failed to update appointment status');
+                }
+            } catch (error) {
+                console.error('Error updating appointment status:', error);
+                showAlert('Failed to update appointment: ' + error.message, 'error');
+            }
+        }
+
+        // Delete appointment
+        async function deleteAppointment(appointmentId) {
+            if (!confirm('Are you sure you want to delete this appointment? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/appointments/${appointmentId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-Token': csrfToken
+                    }
+                });
+
+                if (response.ok) {
+                    showAlert('Appointment deleted successfully', 'success');
+                    await loadAppointments(); // Reload to get updated data
+                } else {
+                    throw new Error('Failed to delete appointment');
+                }
+            } catch (error) {
+                showAlert('Failed to delete appointment: ' + error.message, 'error');
+            }
+        }
+
+        // Filter appointments by status
+        function filterAppointments() {
+            const selectedStatus = document.getElementById('statusFilter').value;
+            
+            if (selectedStatus === '') {
+                filteredAppointments = [...allAppointments];
+            } else {
+                filteredAppointments = allAppointments.filter(appointment => 
+                    appointment.status === selectedStatus
+                );
+            }
+            
+            renderAppointmentsList();
+        }
+
+        // Refresh appointments
+        async function refreshAppointments() {
+            console.log('refreshAppointments called');
+            document.getElementById('appointmentsList').innerHTML = 
+                '<p style="text-align: center; color: #666; margin: 20px 0;">Loading appointments...</p>';
+            await loadAppointments();
+        }
+
+        // Show alert message
+        function showAlert(message, type) {
+            console.log('showAlert called:', message, type);
+            const container = document.getElementById('alertContainer');
+            if (!container) {
+                console.error('Alert container not found');
+                return;
+            }
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            
+            container.appendChild(alert);
+            alert.style.display = 'block';
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        // Preview site
+        function previewSite() {
+            window.open('https://saikrupadentalcare.in/', '_blank');
+        }
+
+        // Enhanced Features Editor Functions
+        const availableIcons = ['👨‍⚕️', '❤️', '💻', '📋', '⭐', '🏥', '🦷', '💎', '🔬', '🎯', '🌟', '✨', '🏆', '💪', '🎉', '🔥'];
+        let currentEditingIndex = -1;
+
+        // Show enhanced add feature modal
+        function showAddFeatureModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 600px;">
+                    <div class="modal-header">
+                        <h3>Add New Feature</h3>
+                        <button class="modal-close" data-action="closeModal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label>Feature Title</label>
+                            <input type="text" id="newFeatureTitle" class="form-control" placeholder="Enter feature title">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Select Icon</label>
+                            <div class="icon-selector">
+                                ${availableIcons.map(icon => `
+                                    <div class="icon-option" data-action="selectIcon" data-icon="${icon}">
+                                        ${icon}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Feature Description</label>
+                            <div class="rich-editor-container">
+                                <div class="editor-toolbar">
+                                    <button class="editor-btn" data-action="formatText" data-format="bold" title="Bold">
+                                        <i class="fas fa-bold"></i>
+                                    </button>
+                                    <button class="editor-btn" data-action="formatText" data-format="italic" title="Italic">
+                                        <i class="fas fa-italic"></i>
+                                    </button>
+                                    <button class="editor-btn" data-action="formatText" data-format="underline" title="Underline">
+                                        <i class="fas fa-underline"></i>
+                                    </button>
+                                    <button class="editor-btn" data-action="formatText" data-format="insertUnorderedList" title="Bullet List">
+                                        <i class="fas fa-list-ul"></i>
+                                    </button>
+                                </div>
+                                <div id="newFeatureDescription" class="rich-editor" contenteditable="true" 
+                                     placeholder="Enter feature description with rich formatting..."></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-action="closeModal">Cancel</button>
+                        <button class="btn btn-primary" data-action="saveNewFeature">Add Feature</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            modal.style.display = 'flex';
+            
+            // Select first icon by default
+            if (availableIcons.length > 0) {
+                selectIcon(availableIcons[0]);
+            }
+        }
+
+        // Select icon in modal
+        function selectIcon(icon) {
+            document.querySelectorAll('.icon-option').forEach(opt => opt.classList.remove('selected'));
+            document.querySelector(`[data-icon="${icon}"]`).classList.add('selected');
+        }
+
+        // Format text in rich editor
+        function formatText(command) {
+            document.execCommand(command, false, null);
+            document.getElementById('newFeatureDescription').focus();
+        }
+
+        // Save new feature from modal
+        function saveNewFeature() {
+            const title = document.getElementById('newFeatureTitle').value.trim();
+            const description = document.getElementById('newFeatureDescription').innerHTML.trim();
+            const selectedIcon = document.querySelector('.icon-option.selected')?.dataset.icon || '⭐';
+            
+            if (!title || !description) {
+                showAlert('Please fill in both title and description', 'error');
+                return;
+            }
+            
+            if (!currentContent.features) {
+                currentContent.features = { cards: [] };
+            }
+            if (!currentContent.features.cards) {
+                currentContent.features.cards = [];
+            }
+            
+            currentContent.features.cards.push({
+                title: title,
+                description: description,
+                icon: selectedIcon
+            });
+            
+            renderFeaturesList();
+            closeModal();
+            showAlert('Feature added! Don\'t forget to save changes.', 'success');
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.querySelector('.modal-overlay');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Toggle preview
+        function togglePreview() {
+            const preview = document.getElementById('featuresPreview');
+            const btn = event.target.closest('button');
+            
+            if (preview.classList.contains('hidden')) {
+                preview.classList.remove('hidden');
+                btn.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Preview';
+                updatePreview();
+            } else {
+                preview.classList.add('hidden');
+                btn.innerHTML = '<i class="fas fa-eye"></i> Preview';
+            }
+        }
+
+        // Update preview content
+        function updatePreview() {
+            const previewContent = document.getElementById('previewContent');
+            const heading = document.getElementById('features-heading').value || 'What makes us different';
+            const subtitle = document.getElementById('features-subtitle').value;
+            
+            let html = `<div style="text-align: center; margin-bottom: 30px;">
+                <h2 style="color: #0e8c81; margin-bottom: 10px;">${heading}</h2>`;
+            
+            if (subtitle) {
+                html += `<p style="color: #666; font-size: 16px;">${subtitle}</p>`;
+            }
+            
+            html += `</div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">`;
+            
+            if (currentContent.features && currentContent.features.cards) {
+                currentContent.features.cards.forEach(feature => {
+                    html += `
+                        <div class="feature-preview-item">
+                            <div class="feature-preview-icon">${feature.icon}</div>
+                            <div class="feature-preview-content">
+                                <h4>${feature.title}</h4>
+                                <div>${feature.description}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            html += `</div>`;
+            previewContent.innerHTML = html;
+        }
+
+        // Enhanced render features list with inline editing and drag-and-drop
+        function renderFeaturesList() {
+            const container = document.getElementById('featuresList');
+            container.innerHTML = '';
+            
+            if (currentContent.features && currentContent.features.cards) {
+                currentContent.features.cards.forEach((feature, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'feature-item-editor';
+                    item.draggable = true;
+                    item.dataset.index = index;
+                    item.innerHTML = `
+                        <div class="drag-handle" title="Drag to reorder">
+                            <i class="fas fa-grip-vertical"></i>
+                        </div>
+                        <div class="feature-editor-header">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <span style="font-size: 24px;">${feature.icon}</span>
+                                <strong>${feature.title}</strong>
+                            </div>
+                            <div class="item-actions">
+                                <button class="btn btn-secondary btn-sm" data-action="editFeature" data-index="${index}" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-danger btn-sm" data-action="removeFeature" data-index="${index}" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="feature-description">${feature.description}</div>
+                    `;
+                    
+                    // Add drag event listeners
+                    item.addEventListener('dragstart', handleDragStart);
+                    item.addEventListener('dragover', handleDragOver);
+                    item.addEventListener('drop', handleDrop);
+                    item.addEventListener('dragend', handleDragEnd);
+                    
+                    container.appendChild(item);
+                });
+            }
+            
+            // Update preview if visible
+            if (!document.getElementById('featuresPreview').classList.contains('hidden')) {
+                updatePreview();
+            }
+        }
+
+        // Drag and drop functionality
+        let draggedElement = null;
+        let draggedIndex = null;
+
+        function handleDragStart(e) {
+            draggedElement = this;
+            draggedIndex = parseInt(this.dataset.index);
+            this.style.opacity = '0.5';
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleDragOver(e) {
+            if (e.preventDefault) {
+                e.preventDefault();
+            }
+            e.dataTransfer.dropEffect = 'move';
+            
+            // Add visual feedback
+            this.classList.add('drag-over');
+            return false;
+        }
+
+        function handleDrop(e) {
+            if (e.stopPropagation) {
+                e.stopPropagation();
+            }
+            
+            const dropIndex = parseInt(this.dataset.index);
+            
+            if (draggedIndex !== dropIndex) {
+                // Reorder the items array
+                const items = currentContent.features.cards;
+                const draggedItem = items[draggedIndex];
+                
+                // Remove the dragged item
+                items.splice(draggedIndex, 1);
+                
+                // Insert at new position
+                if (dropIndex > draggedIndex) {
+                    items.splice(dropIndex - 1, 0, draggedItem);
+                } else {
+                    items.splice(dropIndex, 0, draggedItem);
+                }
+                
+                // Re-render the list
+                renderFeaturesList();
+                showAlert('Feature reordered! Don\'t forget to save changes.', 'success');
+            }
+            
+            this.classList.remove('drag-over');
+            return false;
+        }
+
+        function handleDragEnd(e) {
+            this.style.opacity = '1';
+            
+            // Clean up all drag-over classes
+            document.querySelectorAll('.feature-item-editor').forEach(item => {
+                item.classList.remove('drag-over');
+            });
+        }
+
+        // Edit feature inline
+        function editFeature(index) {
+            const feature = currentContent.features.cards[index];
+            showEditFeatureModal(feature, index);
+        }
+
+        // Show edit feature modal
+        function showEditFeatureModal(feature, index) {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 600px;">
+                    <div class="modal-header">
+                        <h3>Edit Feature</h3>
+                        <button class="modal-close" data-action="closeModal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label>Feature Title</label>
+                            <input type="text" id="editFeatureTitle" class="form-control" value="${feature.title}">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Select Icon</label>
+                            <div class="icon-selector">
+                                ${availableIcons.map(icon => `
+                                    <div class="icon-option ${icon === feature.icon ? 'selected' : ''}" 
+                                         data-action="selectIcon" data-icon="${icon}">
+                                        ${icon}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Feature Description</label>
+                            <div class="rich-editor-container">
+                                <div class="editor-toolbar">
+                                    <button class="editor-btn" data-action="formatText" data-format="bold" title="Bold">
+                                        <i class="fas fa-bold"></i>
+                                    </button>
+                                    <button class="editor-btn" data-action="formatText" data-format="italic" title="Italic">
+                                        <i class="fas fa-italic"></i>
+                                    </button>
+                                    <button class="editor-btn" data-action="formatText" data-format="underline" title="Underline">
+                                        <i class="fas fa-underline"></i>
+                                    </button>
+                                    <button class="editor-btn" data-action="formatText" data-format="insertUnorderedList" title="Bullet List">
+                                        <i class="fas fa-list-ul"></i>
+                                    </button>
+                                </div>
+                                <div id="editFeatureDescription" class="rich-editor" contenteditable="true">${feature.description}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-action="closeModal">Cancel</button>
+                        <button class="btn btn-primary" data-action="saveEditedFeature" data-index="${index}">Save Changes</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            modal.style.display = 'flex';
+        }
+
+        // Save edited feature
+        function saveEditedFeature(index) {
+            const title = document.getElementById('editFeatureTitle').value.trim();
+            const description = document.getElementById('editFeatureDescription').innerHTML.trim();
+            const selectedIcon = document.querySelector('.icon-option.selected')?.dataset.icon || '⭐';
+            
+            if (!title || !description) {
+                showAlert('Please fill in both title and description', 'error');
+                return;
+            }
+            
+            currentContent.features.cards[index] = {
+                title: title,
+                description: description,
+                icon: selectedIcon
+            };
+            
+            renderFeaturesList();
+            closeModal();
+            showAlert('Feature updated! Don\'t forget to save changes.', 'success');
+        }
+
+        // Legacy function for backward compatibility
+        function addFeatureItem() {
+            showAddFeatureModal();
+        }
+
+        // Authentication functions
+        let csrfToken = null;
+        
+        async function checkAuthStatus() {
+            try {
+                const response = await fetch('/api/auth/status', {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Auth check failed');
+                }
+                
+                const data = await response.json();
+                
+                // Store CSRF token
+                csrfToken = data.csrfToken;
+                
+                if (!data.authenticated) {
+                    window.location.href = '/login';
+                    return;
+                }
+                
+                // Update UI with auth info
+                document.getElementById('username').textContent = data.username || 'Admin';
+                
+                // Update session time
+                if (data.loginTime) {
+                    const loginTime = new Date(data.loginTime);
+                    const now = new Date();
+                    const sessionDuration = Math.floor((now - loginTime) / (1000 * 60)); // minutes
+                    document.getElementById('sessionTime').textContent = `${sessionDuration}m ago`;
+                }
+                
+            } catch (error) {
+                console.error('Auth status check failed:', error);
+                window.location.href = '/login';
+            }
+        }
+
+        async function logout() {
+            console.log('=== LOGOUT FUNCTION CALLED ===');
+            console.log('CSRF Token available:', csrfToken);
+            console.log('Current URL:', window.location.href);
+            
+            try {
+                console.log('Making logout API request...');
+                const response = await fetch('/api/auth/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': csrfToken
+                    },
+                    credentials: 'include'
+                });
+                
+                console.log('Logout API response status:', response.status);
+                console.log('Logout API response ok:', response.ok);
+                
+                const responseData = await response.json();
+                console.log('Logout API response data:', responseData);
+                
+                if (response.ok) {
+                    console.log('Logout successful, showing alert...');
+                    showAlert('Logged out successfully', 'success');
+                    console.log('Redirecting to login page in 1 second...');
+                    setTimeout(() => {
+                        console.log('Executing redirect to /login.html');
+                        window.location.href = '/login.html';
+                    }, 1000);
+                } else {
+                    console.error('Logout API failed with status:', response.status);
+                    throw new Error('Logout failed: ' + (responseData.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Logout error caught:', error);
+                console.log('Force redirecting to login page...');
+                // Force redirect even if logout request fails
+                window.location.href = '/login.html';
+            }
+        }
+
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            
+            // Check auth status periodically (every 5 minutes)
+            setInterval(checkAuthStatus, 5 * 60 * 1000);
+        });
+
+        // Handle authentication errors in API calls
+        function handleAuthError(response) {
+            if (response.status === 401) {
+                showAlert('Session expired. Please log in again.', 'error');
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 2000);
+                return true;
+            }
+            return false;
+        }
+
+        // Password Reset Functionality
+        function togglePasswordVisibility(inputId, toggleBtn) {
+            console.log('togglePasswordVisibility called with:', inputId, toggleBtn);
+            const input = document.getElementById(inputId);
+            const icon = toggleBtn.querySelector('i');
+            
+            if (!input) {
+                console.error('Input element not found:', inputId);
+                return;
+            }
+            
+            if (!icon) {
+                console.error('Icon element not found in toggle button');
+                return;
+            }
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        function validatePassword(password) {
+            const requirements = {
+                length: password.length >= 8,
+                uppercase: /[A-Z]/.test(password),
+                lowercase: /[a-z]/.test(password),
+                number: /\d/.test(password),
+                special: /[@$!%*?&]/.test(password)
+            };
+            
+            return requirements;
+        }
+
+        function updatePasswordRequirements(password) {
+            const requirements = validatePassword(password);
+            const requirementElements = {
+                length: document.getElementById('req-length'),
+                uppercase: document.getElementById('req-uppercase'),
+                lowercase: document.getElementById('req-lowercase'),
+                number: document.getElementById('req-number'),
+                special: document.getElementById('req-special')
+            };
+
+            Object.keys(requirements).forEach(key => {
+                const element = requirementElements[key];
+                if (element) {
+                    element.className = requirements[key] ? 'text-success' : 'text-danger';
+                    element.innerHTML = requirements[key] ? '✓' : '✗';
+                }
+            });
+
+            return Object.values(requirements).every(req => req);
+        }
+
+        function clearPasswordForm() {
+            console.log('clearPasswordForm called');
+            document.getElementById('current-password').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+            
+            // Reset requirement indicators
+            ['req-length', 'req-uppercase', 'req-lowercase', 'req-number', 'req-special'].forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.className = 'text-muted';
+                    element.innerHTML = '○';
+                }
+            });
+        }
+
+        async function updatePassword() {
+            console.log('updatePassword called');
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            // Validation
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                showAlert('Please fill in all password fields.', 'error');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                showAlert('New passwords do not match.', 'error');
+                return;
+            }
+
+            if (!updatePasswordRequirements(newPassword)) {
+                showAlert('New password does not meet all requirements.', 'error');
+                return;
+            }
+
+            // Check if CSRF token is available
+            if (!csrfToken) {
+                console.error('CSRF token not available');
+                showAlert('Authentication token not available. Please refresh the page.', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/auth/change-password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': csrfToken
+                    },
+                    body: JSON.stringify({
+                        currentPassword,
+                        newPassword
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert('Password updated successfully!', 'success');
+                    clearPasswordForm();
+                } else {
+                    showAlert(data.message || 'Failed to update password.', 'error');
+                }
+            } catch (error) {
+                console.error('Password update error:', error);
+                showAlert('An error occurred while updating password.', 'error');
+            }
+        }
+
+        // Add event listeners for password validation
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM Content Loaded - Setting up password reset functionality');
+            
+            const newPasswordInput = document.getElementById('new-password');
+            if (newPasswordInput) {
+                newPasswordInput.addEventListener('input', function() {
+                    updatePasswordRequirements(this.value);
+                });
+            }
+            
+            // Test if functions are accessible
+            console.log('togglePasswordVisibility function:', typeof togglePasswordVisibility);
+            console.log('updatePassword function:', typeof updatePassword);
+            console.log('clearPasswordForm function:', typeof clearPasswordForm);
+            
+            // Remove backup event listeners since we're using event delegation
+            // const toggleButtons = document.querySelectorAll('.password-toggle');
+            // toggleButtons.forEach(button => {
+            //     button.addEventListener('click', function() {
+            //         const inputGroup = this.parentElement;
+            //         const input = inputGroup.querySelector('input');
+            //         if (input) {
+            //             togglePasswordVisibility(input.id, this);
+            //         }
+            //     });
+            // });
+        });
+
+        // Gallery Management Functions
+        async function loadGallery() {
+            try {
+                const response = await fetch(`${API_BASE}/photos`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    renderGalleryPhotos(data.data);
+                } else {
+                    showGalleryError('Failed to load gallery photos');
+                }
+            } catch (error) {
+                console.error('Error loading gallery:', error);
+                showGalleryError('Error loading gallery photos');
+            }
+        }
+
+        function renderGalleryPhotos(photos) {
+            const galleryGrid = document.getElementById('galleryPhotos');
+            if (!galleryGrid) return;
+
+            if (photos.length === 0) {
+                galleryGrid.innerHTML = '<p style="text-align: center; color: #666; margin: 40px 0;">No photos uploaded yet. Upload some photos to get started!</p>';
+                return;
+            }
+
+            galleryGrid.innerHTML = photos.map(photo => `
+                <div class="gallery-photo">
+                    <img src="${photo.url}" alt="${photo.originalName}" loading="lazy">
+                    <div class="gallery-photo-overlay">
+                        <div class="gallery-photo-info">
+                            <h5>${photo.originalName}</h5>
+                            <small>Uploaded: ${new Date(photo.uploadedAt).toLocaleDateString()}</small>
+                        </div>
+                        <div class="gallery-photo-actions">
+                            <button class="btn btn-danger btn-sm" data-action="deletePhoto" data-id="${photo.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showGalleryError(message) {
+            const galleryGrid = document.getElementById('galleryPhotos');
+            if (galleryGrid) {
+                galleryGrid.innerHTML = `<p style="text-align: center; color: #dc3545; margin: 40px 0;">${message}</p>`;
+            }
+        }
+
+        async function uploadPhotos() {
+            const fileInput = document.getElementById('photoUpload');
+            const files = fileInput.files;
+            
+            if (files.length === 0) {
+                showAlert('Please select at least one photo to upload', 'warning');
+                return;
+            }
+            
+            if (files.length > 10) {
+                showAlert('Maximum 10 photos can be uploaded at once', 'warning');
+                return;
+            }
+            
+            const formData = new FormData();
+            for (let file of files) {
+                if (file.size > 5 * 1024 * 1024) {
+                    showAlert(`File ${file.name} is too large. Maximum size is 5MB`, 'warning');
+                    return;
+                }
+                formData.append('photos', file);
+            }
+            
+            try {
+                showAlert('Uploading photos...', 'info');
+                
+                const response = await fetch(`${API_BASE}/photos/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert(data.message, 'success');
+                    fileInput.value = ''; // Clear file input
+                    loadGallery(); // Refresh gallery
+                } else {
+                    showAlert(data.message || 'Failed to upload photos', 'error');
+                }
+            } catch (error) {
+                console.error('Error uploading photos:', error);
+                showAlert('Error uploading photos. Please try again.', 'error');
+            }
+        }
+
+        async function deletePhoto(photoId) {
+            if (!confirm('Are you sure you want to delete this photo?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/photos/${photoId}`, {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('Photo deleted successfully', 'success');
+                    loadGallery(); // Refresh gallery
+                } else {
+                    showAlert(data.message || 'Failed to delete photo', 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting photo:', error);
+                showAlert('Error deleting photo. Please try again.', 'error');
+            }
+        }
+
+        // Analytics Functions
+        async function loadAnalytics() {
+            try {
+                const response = await fetch(`${API_BASE}/analytics`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    renderAnalytics(data.data);
+                } else {
+                    showAnalyticsError('Failed to load analytics data');
+                }
+            } catch (error) {
+                console.error('Error loading analytics:', error);
+                showAnalyticsError('Error loading analytics data');
+            }
+        }
+
+        function renderAnalytics(analytics) {
+            const { summary, recentViews } = analytics;
+            
+            // Update stats
+            document.getElementById('totalPageViews').textContent = summary.totalViews || 0;
+            document.getElementById('uniqueVisitors').textContent = summary.totalUniqueVisitors || 0;
+            
+            // Calculate today's views
+            const today = new Date().toISOString().split('T')[0];
+            const todayData = summary.dailyViews.find(d => d.date === today);
+            document.getElementById('todayViews').textContent = todayData ? todayData.views : 0;
+            
+            // Calculate average daily views
+            const totalDays = summary.dailyViews.filter(d => d.views > 0).length;
+            const avgViews = totalDays > 0 ? Math.round(summary.totalViews / totalDays) : 0;
+            document.getElementById('avgDailyViews').textContent = avgViews;
+            
+            // Render top pages
+            const topPagesEl = document.getElementById('topPages');
+            const topPages = Object.entries(summary.topPages)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 5);
+                
+            if (topPages.length === 0) {
+                topPagesEl.innerHTML = '<p style="color: #666;">No page data available yet</p>';
+            } else {
+                topPagesEl.innerHTML = topPages.map(([page, views]) => `
+                    <div class="analytics-item">
+                        <strong>${page}</strong>: ${views} views
+                    </div>
+                `).join('');
+            }
+            
+            // Render recent activity
+            const recentActivityEl = document.getElementById('recentActivity');
+            if (recentViews && recentViews.length > 0) {
+                recentActivityEl.innerHTML = recentViews.slice(-10).reverse().map(view => `
+                    <div class="analytics-item">
+                        <strong>${view.page}</strong> - ${new Date(view.timestamp).toLocaleString()}
+                        <br><small>IP: ${view.ip} | ${view.userAgent ? view.userAgent.substring(0, 50) + '...' : 'Unknown browser'}</small>
+                    </div>
+                `).join('');
+            } else {
+                recentActivityEl.innerHTML = '<p style="color: #666;">No recent activity data available</p>';
+            }
+        }
+
+        function showAnalyticsError(message) {
+            document.getElementById('totalPageViews').textContent = 'Error';
+            document.getElementById('uniqueVisitors').textContent = 'Error';
+            document.getElementById('todayViews').textContent = 'Error';
+            document.getElementById('avgDailyViews').textContent = 'Error';
+            document.getElementById('topPages').innerHTML = `<p style="color: #dc3545;">${message}</p>`;
+            document.getElementById('recentActivity').innerHTML = `<p style="color: #dc3545;">${message}</p>`;
+        }
+
+        // Backup Management Functions
+        async function loadBackups() {
+            try {
+                const response = await fetch(`${API_BASE}/backup/list`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    renderBackups(data.data);
+                } else {
+                    showBackupError('Failed to load backup list');
+                }
+            } catch (error) {
+                console.error('Error loading backups:', error);
+                showBackupError('Error loading backup list');
+            }
+        }
+
+        function renderBackups(backups) {
+            const backupsList = document.getElementById('backupsList');
+            if (!backupsList) return;
+
+            // Update stats
+            document.getElementById('totalBackups').textContent = backups.length;
+            
+            if (backups.length > 0) {
+                const latestBackup = backups[0];
+                document.getElementById('lastBackupTime').textContent = new Date(latestBackup.created).toLocaleDateString();
+                
+                const totalSize = backups.reduce((sum, backup) => sum + backup.size, 0);
+                document.getElementById('backupSize').textContent = formatFileSize(totalSize);
+            } else {
+                document.getElementById('lastBackupTime').textContent = 'Never';
+                document.getElementById('backupSize').textContent = '0 B';
+            }
+
+            if (backups.length === 0) {
+                backupsList.innerHTML = '<p style="text-align: center; color: #666; margin: 40px 0;">No backups available. Create your first backup!</p>';
+                return;
+            }
+
+            backupsList.innerHTML = backups.map(backup => `
+                <div class="backup-item">
+                    <div class="backup-info">
+                        <h5>${backup.filename}</h5>
+                        <small>Created: ${new Date(backup.created).toLocaleString()} | Size: ${formatFileSize(backup.size)}</small>
+                    </div>
+                    <div class="backup-actions">
+                        <button class="btn btn-primary btn-sm" data-action="restoreBackup" data-filename="${backup.filename}">
+                            <i class="fas fa-undo"></i> Restore
+                        </button>
+                        <button class="btn btn-danger btn-sm" data-action="deleteBackup" data-filename="${backup.filename}">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showBackupError(message) {
+            const backupsList = document.getElementById('backupsList');
+            if (backupsList) {
+                backupsList.innerHTML = `<p style="text-align: center; color: #dc3545; margin: 40px 0;">${message}</p>`;
+            }
+        }
+
+        async function createBackup() {
+            try {
+                showAlert('Creating backup...', 'info');
+                
+                const response = await fetch(`${API_BASE}/backup/create`, {
+                    method: 'POST'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('Backup created successfully!', 'success');
+                    loadBackups(); // Refresh backup list
+                } else {
+                    showAlert(data.message || 'Failed to create backup', 'error');
+                }
+            } catch (error) {
+                console.error('Error creating backup:', error);
+                showAlert('Error creating backup. Please try again.', 'error');
+            }
+        }
+
+        async function restoreBackup(filename) {
+            if (!confirm(`Are you sure you want to restore backup "${filename}"? This will overwrite current data.`)) {
+                return;
+            }
+            
+            try {
+                showAlert('Restoring backup...', 'info');
+                
+                const response = await fetch(`${API_BASE}/backup/restore`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ filename })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('Backup restored successfully!', 'success');
+                    loadAllContent(); // Refresh all content
+                    loadBackups(); // Refresh backup list
+                } else {
+                    showAlert(data.message || 'Failed to restore backup', 'error');
+                }
+            } catch (error) {
+                console.error('Error restoring backup:', error);
+                showAlert('Error restoring backup. Please try again.', 'error');
+            }
+        }
+
+        async function deleteBackup(filename) {
+            if (!confirm(`Are you sure you want to delete backup "${filename}"? This action cannot be undone.`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/backup/${filename}`, {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('Backup deleted successfully', 'success');
+                    loadBackups(); // Refresh backup list
+                } else {
+                    showAlert(data.message || 'Failed to delete backup', 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting backup:', error);
+                showAlert('Error deleting backup. Please try again.', 'error');
+            }
+        }
+
+        // Utility function to format file sizes
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+    </script>
+
+    <!-- Modal Styles -->
+    <style>
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: #0e8c81;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #dee2e6;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .rich-editor-container {
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .rich-editor[contenteditable="true"]:empty:before {
+            content: attr(placeholder);
+            color: #999;
+            font-style: italic;
+        }
+
+        .rich-editor:focus {
+            outline: none;
+            border-color: #0e8c81;
+        }
+    </style>
+</body>
+</html>

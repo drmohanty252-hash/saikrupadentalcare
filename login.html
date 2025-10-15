@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Sai Krupa Dental Care</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0e8c81 0%, #7bc49c 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, #0e8c81 0%, #7bc49c 100%);
+            color: white;
+            padding: 40px 30px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .login-header::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 20px solid #7bc49c;
+        }
+
+        .login-header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .login-form {
+            padding: 50px 30px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #0e8c81;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(14, 140, 129, 0.1);
+        }
+
+        .password-input-container {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: #0e8c81;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #0e8c81 0%, #7bc49c 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(14, 140, 129, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-password a {
+            color: #0e8c81;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password a:hover {
+            color: #7bc49c;
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .alert-error {
+            background: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+        }
+
+        .alert-success {
+            background: #efe;
+            color: #363;
+            border: 1px solid #cfc;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .password-requirements {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+
+        .requirement {
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .requirement.valid {
+            color: #28a745;
+        }
+
+        .requirement.invalid {
+            color: #dc3545;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #0e8c81;
+            margin-bottom: 10px;
+        }
+
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #0e8c81;
+        }
+
+        .security-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #0e8c81;
+        }
+
+        .security-info h3 {
+            color: #0e8c81;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .security-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .security-info li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .security-info li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                margin: 10px;
+            }
+            
+            .login-form {
+                padding: 30px 20px 20px;
+            }
+            
+            .login-header {
+                padding: 30px 20px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1><i class="fas fa-shield-alt"></i> Admin Login</h1>
+            <p>Secure access to Sai Krupa Dental Care admin panel</p>
+        </div>
+        
+        <form class="login-form" id="loginForm">
+            <div class="alert alert-error" id="errorAlert"></div>
+            <div class="alert alert-success" id="successAlert"></div>
+            <div class="alert alert-warning" id="warningAlert"></div>
+            
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required autocomplete="username">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-input-container">
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                    <button type="button" class="password-toggle" id="passwordToggle">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <div class="password-requirements" id="passwordRequirements" style="display: none;">
+                    <span class="requirement" id="req-length">• At least 8 characters</span>
+                    <span class="requirement" id="req-uppercase">• One uppercase letter</span>
+                    <span class="requirement" id="req-lowercase">• One lowercase letter</span>
+                    <span class="requirement" id="req-number">• One number</span>
+                    <span class="requirement" id="req-special">• One special character</span>
+                </div>
+            </div>
+            
+            <button type="submit" class="login-btn" id="loginBtn">
+                <span class="loading-spinner" id="loadingSpinner"></span>
+                <span id="loginBtnText">Sign In</span>
+            </button>
+            
+            <div class="forgot-password">
+                <a href="#" id="forgotPasswordLink">Forgot your password?</a>
+            </div>
+        </form>
+        
+        <div class="security-info">
+            <h3><i class="fas fa-lock"></i> Security Features</h3>
+            <ul>
+                <li>Encrypted password storage</li>
+                <li>Session timeout protection</li>
+                <li>Brute force attack prevention</li>
+                <li>Secure HTTPS connection</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Password Reset Modal -->
+    <div id="resetModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <div class="modal-header">
+                <h2><i class="fas fa-key"></i> Reset Password</h2>
+                <p>Enter your email address to receive a password reset link</p>
+            </div>
+            
+            <form id="resetForm">
+                <div class="alert alert-error" id="resetErrorAlert"></div>
+                <div class="alert alert-success" id="resetSuccessAlert"></div>
+                
+                <div class="form-group">
+                    <label for="resetEmail">Email Address</label>
+                    <input type="email" id="resetEmail" name="email" required>
+                </div>
+                
+                <button type="submit" class="login-btn" id="resetBtn">
+                    <span class="loading-spinner" id="resetSpinner"></span>
+                    <span id="resetBtnText">Send Reset Link</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        class AdminLogin {
+        constructor() {
+            this.csrfToken = null;
+            this.initializeElements();
+            this.attachEventListeners();
+            this.checkAuthStatus();
+        }
+
+            initializeElements() {
+                this.loginForm = document.getElementById('loginForm');
+                this.resetForm = document.getElementById('resetForm');
+                this.resetModal = document.getElementById('resetModal');
+                this.passwordToggle = document.getElementById('passwordToggle');
+                this.passwordInput = document.getElementById('password');
+                this.forgotPasswordLink = document.getElementById('forgotPasswordLink');
+                this.closeModal = document.getElementById('closeModal');
+                
+                // Alert elements
+                this.errorAlert = document.getElementById('errorAlert');
+                this.successAlert = document.getElementById('successAlert');
+                this.warningAlert = document.getElementById('warningAlert');
+                this.resetErrorAlert = document.getElementById('resetErrorAlert');
+                this.resetSuccessAlert = document.getElementById('resetSuccessAlert');
+                
+                // Button elements
+                this.loginBtn = document.getElementById('loginBtn');
+                this.resetBtn = document.getElementById('resetBtn');
+                this.loadingSpinner = document.getElementById('loadingSpinner');
+                this.resetSpinner = document.getElementById('resetSpinner');
+            }
+
+            attachEventListeners() {
+                this.loginForm.addEventListener('submit', (e) => this.handleLogin(e));
+                this.resetForm.addEventListener('submit', (e) => this.handlePasswordReset(e));
+                this.passwordToggle.addEventListener('click', () => this.togglePassword());
+                this.forgotPasswordLink.addEventListener('click', (e) => this.showResetModal(e));
+                this.closeModal.addEventListener('click', () => this.hideResetModal());
+                
+                // Close modal when clicking outside
+                this.resetModal.addEventListener('click', (e) => {
+                    if (e.target === this.resetModal) {
+                        this.hideResetModal();
+                    }
+                });
+
+                // Password validation on input
+                this.passwordInput.addEventListener('input', () => this.validatePassword());
+                this.passwordInput.addEventListener('focus', () => this.showPasswordRequirements());
+                this.passwordInput.addEventListener('blur', () => this.hidePasswordRequirements());
+            }
+
+            async checkAuthStatus() {
+            try {
+                const response = await fetch('/api/auth/status', {
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                
+                // Store CSRF token
+                this.csrfToken = data.csrfToken;
+                
+                if (data.authenticated) {
+                    window.location.href = '/admin';
+                }
+            } catch (error) {
+                console.error('Auth status check failed:', error);
+            }
+        }
+
+        async handleLogin(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(this.loginForm);
+                const loginData = {
+                    username: formData.get('username'),
+                    password: formData.get('password')
+                };
+
+                this.setLoading(true);
+                this.hideAlerts();
+
+                try {
+                    const response = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+
+                            'X-CSRF-Token': this.csrfToken
+                        },
+                        credentials: 'include',
+                        body: JSON.stringify(loginData)
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        this.showAlert('success', 'Login successful! Redirecting...');
+                        setTimeout(() => {
+                            window.location.href = '/admin.html';
+                        }, 1000);
+                    } else {
+                        this.showAlert('error', data.error || 'Login failed');
+                        
+                        if (data.lockoutTime) {
+                            this.showAlert('warning', `Account locked for ${Math.ceil(data.lockoutTime / 60)} minutes`);
+                        }
+                        
+                        // Get new CSRF token after failed attempt
+                        await this.checkAuthStatus();
+                    }
+                } catch (error) {
+                    this.showAlert('error', 'Network error. Please try again.');
+                    console.error('Login error:', error);
+                } finally {
+                    this.setLoading(false);
+                }
+            }
+
+            async handlePasswordReset(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(this.resetForm);
+                const resetData = {
+                    email: formData.get('email')
+                };
+
+                this.setResetLoading(true);
+                this.hideResetAlerts();
+
+                try {
+                    const response = await fetch('/api/auth/reset-request', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-Token': this.csrfToken
+                        },
+                        body: JSON.stringify(resetData)
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        this.showResetAlert('success', data.message);
+                        if (data.resetToken) {
+                            this.showResetAlert('warning', `Demo token: ${data.resetToken}`);
+                        }
+                    } else {
+                        this.showResetAlert('error', data.error || 'Reset request failed');
+                        // Get new CSRF token after failed attempt
+                        await this.checkAuthStatus();
+                    }
+                } catch (error) {
+                    this.showResetAlert('error', 'Network error. Please try again.');
+                    console.error('Reset error:', error);
+                } finally {
+                    this.setResetLoading(false);
+                }
+            }
+
+            togglePassword() {
+                const type = this.passwordInput.type === 'password' ? 'text' : 'password';
+                this.passwordInput.type = type;
+                
+                const icon = this.passwordToggle.querySelector('i');
+                icon.className = type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+            }
+
+            validatePassword() {
+                const password = this.passwordInput.value;
+                const requirements = {
+                    'req-length': password.length >= 8,
+                    'req-uppercase': /[A-Z]/.test(password),
+                    'req-lowercase': /[a-z]/.test(password),
+                    'req-number': /\d/.test(password),
+                    'req-special': /[@$!%*?&]/.test(password)
+                };
+
+                Object.entries(requirements).forEach(([id, valid]) => {
+                    const element = document.getElementById(id);
+                    element.className = `requirement ${valid ? 'valid' : 'invalid'}`;
+                });
+            }
+
+            showPasswordRequirements() {
+                document.getElementById('passwordRequirements').style.display = 'block';
+            }
+
+            hidePasswordRequirements() {
+                setTimeout(() => {
+                    document.getElementById('passwordRequirements').style.display = 'none';
+                }, 200);
+            }
+
+            showResetModal(e) {
+                e.preventDefault();
+                this.resetModal.style.display = 'block';
+                document.getElementById('resetEmail').focus();
+            }
+
+            hideResetModal() {
+                this.resetModal.style.display = 'none';
+                this.resetForm.reset();
+                this.hideResetAlerts();
+            }
+
+            setLoading(loading) {
+                this.loginBtn.disabled = loading;
+                this.loadingSpinner.style.display = loading ? 'inline-block' : 'none';
+                document.getElementById('loginBtnText').textContent = loading ? 'Signing In...' : 'Sign In';
+            }
+
+            setResetLoading(loading) {
+                this.resetBtn.disabled = loading;
+                this.resetSpinner.style.display = loading ? 'inline-block' : 'none';
+                document.getElementById('resetBtnText').textContent = loading ? 'Sending...' : 'Send Reset Link';
+            }
+
+            showAlert(type, message) {
+                const alert = type === 'error' ? this.errorAlert : 
+                             type === 'success' ? this.successAlert : this.warningAlert;
+                alert.textContent = message;
+                alert.style.display = 'block';
+                
+                if (type === 'success') {
+                    setTimeout(() => this.hideAlerts(), 3000);
+                }
+            }
+
+            showResetAlert(type, message) {
+                const alert = type === 'error' ? this.resetErrorAlert : 
+                             type === 'success' ? this.resetSuccessAlert : this.resetErrorAlert;
+                alert.textContent = message;
+                alert.style.display = 'block';
+            }
+
+            hideAlerts() {
+                this.errorAlert.style.display = 'none';
+                this.successAlert.style.display = 'none';
+                this.warningAlert.style.display = 'none';
+            }
+
+            hideResetAlerts() {
+                this.resetErrorAlert.style.display = 'none';
+                this.resetSuccessAlert.style.display = 'none';
+            }
+        }
+
+        // Initialize the login system when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new AdminLogin();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+{
+  "header": {
+    "logo": "Sai Krupa Dental Care",
+    "location": "📍 Borigumma, Odisha",
+    "buttonText": "Book Appointment"
+  },
+  "hero": {
+    "heading": "Brighter smiles,<br>healthier lives.",
+    "subtitle": "Modern dental care for a confident smile in Borigumma.",
+    "buttonText": "Book appointment",
+    "emoji": "😊"
+  },
+  "appointment": {
+    "heading": "Schedule <span>your</span><br>dental visit <span>today</span>",
+    "formLabels": {
+      "fullName": "Full name",
+      "email": "Email address",
+      "phone": "Phone number",
+      "service": "Select service",
+      "date": "Preferred date",
+      "time": "Preferred time",
+      "message": "Additional message",
+      "buttonText": "Book appointment"
+    }
+  },
+  "features": {
+    "heading": "What makes us different",
+    "subtitle": "Experience exceptional dental care with our modern approach and personalized service.",
+    "cards": [
+      {
+        "icon": "🦷",
+        "title": "Expert dental care",
+        "description": "Our experienced team provides comprehensive dental services with precision and care."
+      },
+      {
+        "icon": "⚡",
+        "title": "Advanced technology",
+        "description": "We use advanced tech for precise diagnostics, treatments, outcomes."
+      },
+      {
+        "icon": "❤️",
+        "title": "Comfort-first approach",
+        "description": "Relax with comfort amenities, gentle care, and a friendly staff dedicated to your well-being."
+      }
+    ],
+    "items": []
+  },
+  "faq": {
+    "heading": "Got questions?   We've got answers",
+    "subtitle": "Everything you need to know about our dental services, pricing, and personalized care.",
+    "items": [
+      {
+        "question": "What dental services do you offer at Sai Krupa Dental Care?",
+        "answer": "We offer comprehensive dental services including general checkups, teeth cleaning, fillings, root canal treatments, tooth extractions, dental crowns, bridges, dentures, teeth whitening, and preventive care. Our experienced team uses modern equipment to ensure quality treatment for all your dental needs."
+      },
+      {
+        "question": "How often should I visit the dentist for regular checkups?",
+        "answer": "We recommend visiting the dentist every 6 months for routine checkups and professional cleaning. However, some patients may need more frequent visits based on their oral health condition. Regular visits help prevent dental problems and maintain optimal oral health."
+      },
+      {
+        "question": "Do you accept dental insurance and what are your payment options?",
+        "answer": "Yes, we accept most major dental insurance plans. We also offer flexible payment options including cash, credit/debit cards, and installment plans for major treatments. Please contact us to verify your insurance coverage and discuss payment arrangements."
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Reach out to us",
+    "items": [
+      {
+        "icon": "📍",
+        "title": "Address:",
+        "content": "Main Road, Borigumma, Koraput, Odisha, India"
+      },
+      {
+        "icon": "📞",
+        "title": "Phone:",
+        "content": "+91 0000000000"
+      },
+      {
+        "icon": "✉️",
+        "title": "Email:",
+        "content": "contact@saikrupadentalcare.in"
+      },
+      {
+        "icon": "🕐",
+        "title": "Hours:",
+        "content": "Mon - Sun: Morning 9 AM - 1 PM & Evening 5 PM - 8 PM"
+      }
+    ],
+    "lastUpdated": "2025-10-15T10:05:41.560Z"
+  },
+  "mapSection": {
+    "logo": "Sai Krupa Dental Care",
+    "description": "Quality dental care for every smile in Borigumma.",
+    "footerLinks": [
+      {
+        "text": "About",
+        "url": "#"
+      },
+      {
+        "text": "Services",
+        "url": "#"
+      },
+      {
+        "text": "Booking",
+        "url": "#"
+      },
+      {
+        "text": "Contact",
+        "url": "#"
+      }
+    ]
+  },
+  "footer": {
+    "copyright": "© 2025 Sai Krupa Dental Care. All rights reserved."
+  },
+  "mapConfig": {
+    "latitude": 19.16523,
+    "longitude": 83.06596,
+    "zoom": 13,
+    "popupContent": {
+      "title": "🦷 Sai Krupa Dental Care",
+      "address": "Main Road, Borigumma<br>Koraput, Odisha 764056",
+      "phone": "📞 +91 98765 43210",
+      "tagline": "Quality dental care for every smile"
+    }
+  },
+  "systemStats": {
+    "lifetimeAppointments": 0,
+    "lastUpdated": "2025-10-15T10:10:49.850Z"
+  }
+}

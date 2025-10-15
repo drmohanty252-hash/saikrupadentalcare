@@ -1,0 +1,44 @@
+{
+  "name": "sai-krupa-dental-care-api",
+  "version": "1.0.0",
+  "description": "Enhanced dental care website with dynamic content management and real-time API",
+  "main": "api.js",
+  "scripts": {
+    "start": "node api.js",
+    "dev": "nodemon api.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "dental",
+    "healthcare",
+    "api",
+    "express",
+    "nodejs",
+    "content-management",
+    "websocket",
+    "real-time"
+  ],
+  "author": "Sai Krupa Dental Care",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "csrf": "^3.1.0",
+    "csurf": "^1.11.0",
+    "express": "^4.18.2",
+    "express-rate-limit": "^8.1.0",
+    "express-session": "^1.18.2",
+    "express-validator": "^7.2.1",
+    "fs-extra": "^11.3.2",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2",
+    "node-cron": "^4.2.1",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
